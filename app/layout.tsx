@@ -8,6 +8,7 @@ import HiringManagerCard from "@/components/redesign/HiringManagerCard";
 import NetworkBackground from "@/components/redesign/NetworkBackground";
 import CookieBanner from "@/components/CookieBanner";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
+import SiteGate, { HiddenWhileGated, SiteChrome } from "@/components/coming-soon/SiteGate";
 import SkipToContent from "@/components/SkipToContent";
 import { Analytics } from "@vercel/analytics/next";
 import { WebVitals } from "@/app/components/WebVitals";
@@ -468,22 +469,31 @@ export default function RootLayout({ children }: RootLayoutProps) {
         className={`${inter.variable} font-sans bg-[#060312] min-h-screen antialiased overflow-x-hidden`}
       >
         <ErrorBoundary>
-          <SkipToContent />
           <WebVitals />
 
           <NetworkBackground />
 
-          <Header />
+          <SiteGate>
+            <SkipToContent />
 
-          <div className="relative z-10 flex flex-col min-h-screen w-full">
-            <main id="main-content" className="flex-grow w-full pt-16">
-              {children}
-            </main>
-            <HiringManagerCard />
-            <Footer />
-          </div>
+            <SiteChrome>
+              <Header />
+            </SiteChrome>
 
-          <CookieBanner />
+            <div className="relative z-10 flex flex-col min-h-screen w-full">
+              <main id="main-content" className="flex-grow w-full pt-16">
+                {children}
+              </main>
+              <SiteChrome>
+                <HiringManagerCard />
+                <Footer />
+              </SiteChrome>
+            </div>
+
+            <HiddenWhileGated>
+              <CookieBanner />
+            </HiddenWhileGated>
+          </SiteGate>
           <Analytics />
         </ErrorBoundary>
       </body>

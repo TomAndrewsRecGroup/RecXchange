@@ -12,6 +12,7 @@ import { checkRateLimit } from '@/lib/rate-limit';
 // Per-route budgets (requests per window)
 const RATE_LIMITS: Record<string, { requests: number; windowMs: number }> = {
   '/api/contact': { requests: 5, windowMs: 60000 },
+  '/api/waitlist': { requests: 5, windowMs: 60000 },
   '/api/analytics/track': { requests: 30, windowMs: 60000 },
   '/api/blog': { requests: 20, windowMs: 60000 },
   '/api/ghl': { requests: 10, windowMs: 60000 },
