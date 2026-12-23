@@ -233,7 +233,7 @@ export default function RolesExplorer({ roles }: { roles: Role[] }) {
             type="button"
             onClick={() => setPage((p) => Math.max(1, p - 1))}
             disabled={currentPage === 1}
-            className="rounded-lg border border-rx-hairline px-4 py-2 text-sm font-semibold text-rx-ink disabled:opacity-40 hover:border-rx-petrol transition-colors"
+            className="rounded-lg border border-rx-control px-4 py-2 text-sm font-semibold text-rx-ink disabled:opacity-40 hover:border-rx-petrol transition-colors"
           >
             Previous
           </button>
@@ -244,7 +244,7 @@ export default function RolesExplorer({ roles }: { roles: Role[] }) {
             type="button"
             onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
             disabled={currentPage === totalPages}
-            className="rounded-lg border border-rx-hairline px-4 py-2 text-sm font-semibold text-rx-ink disabled:opacity-40 hover:border-rx-petrol transition-colors"
+            className="rounded-lg border border-rx-control px-4 py-2 text-sm font-semibold text-rx-ink disabled:opacity-40 hover:border-rx-petrol transition-colors"
           >
             Next
           </button>

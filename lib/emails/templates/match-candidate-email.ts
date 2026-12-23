@@ -151,7 +151,7 @@ export const generateMatchCandidateEmail = (
                         <h3 style="color: #0b2b2c; font-size: 22px; font-weight: 700; margin: 0 0 12px 0;">Ready to Access All Live Roles?</h3>
                         <p style="color: #4d6263; font-size: 15px; line-height: 1.7; margin: 0 0 24px 0;">Join RecXchange and unlock 100+ live roles with AI-powered matching. Collaborate with pre-vetted recruiters and split fees on every placement.</p>
                         
-                        <!-- VML for Outlook gradient fallback -->
+                        <!-- VML for Outlook fallback -->
                         <!--[if mso]>
                         <v:roundrect xmlns:v="urn:schemas-microsoft-com:vml" xmlns:w="urn:schemas-microsoft-com:office:word" href="https://app.recxchange.io/register?trigger_link=jYQNc9YXcMkYPvo3HZfC" style="height:50px;v-text-anchor:middle;width:220px;" arcsize="20%" stroke="f" fillcolor="#ff7a4d">
                           <w:anchorlock/>

@@ -21,7 +21,7 @@ export default function FeeBar({
 }) {
   const half = (s: Share, colour: string) => (
     <div
-      className={`min-w-0 rounded-md px-3 py-4 text-sm font-semibold leading-snug text-[var(--rx-on-coral)] sm:px-4 ${colour}`}
+      className={`min-w-min rounded-md px-3 py-4 text-sm font-semibold leading-snug text-[var(--rx-on-coral)] sm:px-4 ${colour}`}
       style={{ flex: `${s.share} 1 0%` }}
     >
       {s.label}
