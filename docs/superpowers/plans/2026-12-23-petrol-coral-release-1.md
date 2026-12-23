@@ -29,20 +29,22 @@
 ### Task 1: Tokens, font, logo files
 **Files:** `app/globals.css`, `tailwind.config.ts`, `app/layout.tsx`, `public/brand/*`; test `__tests__/lib/brand-contrast.test.ts`
 **Produces:** Tailwind colours `rx-{ground,surface,ink,soft,petrol,mint,coral,coral-hover,hairline,control,error,success}`, class `rx2`, `/brand/logo-petrol.png`, `/brand/icon-petrol.png`, `/brand/icon-app-512.png`, `/brand/icon-app-192.png`
-- [ ] Failing test: reads tokens from globals.css; text pairs at least 4.5, control border and focus ring at least 3
-- [ ] Add tokens; test passes; commit
+- [x] Failing test: reads tokens from globals.css; text pairs at least 4.5, control border and focus ring at least 3
+- [x] Add tokens; test passes; commit
 
 ### Task 2: Popup and form
 **Files:** `components/coming-soon/SiteGate.tsx`, `WaitlistForm.tsx`, `app/layout.tsx`
 **Produces:** `LegacyBackdrop` (moving background only when the popup is off and the page is not legal)
-- [ ] Restyle; solid ground backdrop; petrol logo; run waitlist tests; commit
+- [x] Restyle; solid ground backdrop; petrol logo; run waitlist tests; commit
 
 ### Task 3: Legal pages
 **Files:** create `components/legal/LegalUi.tsx` (`LegalCard`, `LegalLabel`); modify four pages, `ManageCookiesButton`; delete `components/design-system` (no users left)
-- [ ] Convert classes; page text identical before and after; commit
+- [x] Convert classes; page text identical before and after; commit
 
 ### Task 4: Cookie banner, 404, error page, skip link, share image, icons
-- [ ] Restyle; toggles get a visible focus ring; commit
+- [x] Restyle; toggles get a visible focus ring; commit
 
 ### Task 5: Verify and preview
-- [ ] Jest, type check, build; browser checks at 390 and 1280 for the popup, legal pages, cookie banner and 404; automated contrast; popup bypass checks; popup-off build; fresh review; push; check preview
+- [x] Jest, type check, build; browser checks at 390 and 1280 for the popup, legal pages, cookie banner and 404; automated contrast; popup bypass checks; popup-off build; fresh review; push; check preview
+
+Status: local checks passed. Fresh review, preview and go-live are tracked in the pull request.

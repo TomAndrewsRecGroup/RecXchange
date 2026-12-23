@@ -15,7 +15,7 @@ export default function ManageCookiesButton() {
   return (
     <button
       onClick={handleClick}
-      className="px-6 py-3 bg-gradient-to-r from-cyan-500 to-purple-500 text-white font-bold rounded-lg hover:shadow-lg transition-all"
+      className="rx2-btn"
     >
       Manage Cookie Preferences
     </button>
