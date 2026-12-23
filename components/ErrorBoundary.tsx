@@ -43,22 +43,22 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
   render() {
     if (this.state.hasError) {
       return (
-        <div className="min-h-screen flex items-center justify-center bg-black px-6">
+        <div className="rx2 min-h-screen flex items-center justify-center px-6">
           <div className="text-center max-w-md">
             <div className="mb-8">
               <div className="text-6xl mb-4">⚠️</div>
-              <h1 className="text-3xl font-bold text-white mb-4">
+              <h1 className="text-3xl font-bold text-rx-ink mb-4">
                 Something went wrong
               </h1>
-              <p className="text-gray-400 mb-2">
+              <p className="text-rx-soft mb-2">
                 We apologize for the inconvenience. An unexpected error occurred.
               </p>
               {process.env.NODE_ENV === 'development' && this.state.error && (
                 <details className="mt-4 text-left">
-                  <summary className="text-sm text-cyan-400 cursor-pointer hover:text-cyan-300">
+                  <summary className="text-sm text-rx-petrol cursor-pointer">
                     Error Details (Dev Only)
                   </summary>
-                  <pre className="mt-2 p-4 bg-gray-900 rounded-lg text-xs text-red-400 overflow-auto">
+                  <pre className="mt-2 p-4 bg-rx-surface border border-rx-hairline rounded-lg text-xs text-rx-error overflow-auto">
                     {this.state.error.toString()}
                     {this.state.error.stack}
                   </pre>
@@ -69,22 +69,22 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
             <div className="space-y-3">
               <button
                 onClick={() => window.location.reload()}
-                className="w-full px-6 py-3 bg-gradient-to-r from-cyan-500 to-fuchsia-500 text-white font-bold rounded-lg hover:shadow-[0_0_20px_rgba(0,255,255,0.3)] transition-all"
+                className="rx2-btn w-full"
               >
                 Reload Page
               </button>
               
               <button
                 onClick={() => window.location.href = '/'}
-                className="w-full px-6 py-3 bg-white/10 text-white font-bold rounded-lg hover:bg-cyan-400/10 hover:border-cyan-400/30 border border-white/10 transition-all"
+                className="rx2-btn rx2-btn-quiet w-full"
               >
                 Go to Homepage
               </button>
             </div>
             
-            <p className="text-xs text-gray-600 mt-8">
+            <p className="text-sm text-rx-soft mt-8">
               If this problem persists, please contact support at{' '}
-              <a href="mailto:support@recxchange.io" className="text-cyan-400 hover:text-cyan-300">
+              <a href="mailto:support@recxchange.io" className="text-rx-petrol underline">
                 support@recxchange.io
               </a>
             </p>

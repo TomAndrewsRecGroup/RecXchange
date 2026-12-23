@@ -1,6 +1,6 @@
 import { safeJsonLd } from '@/lib/seo/jsonld';
 import "@/app/globals.css";
-import { Inter } from "next/font/google";
+import { Inter, Schibsted_Grotesk } from "next/font/google";
 import React from "react";
 import Header from "@/components/redesign/Header";
 import Footer from "@/components/redesign/Footer";
@@ -8,7 +8,7 @@ import HiringManagerCard from "@/components/redesign/HiringManagerCard";
 import NetworkBackground from "@/components/redesign/NetworkBackground";
 import CookieBanner from "@/components/CookieBanner";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
-import SiteGate, { HiddenWhileGated, SiteChrome } from "@/components/coming-soon/SiteGate";
+import SiteGate, { HiddenWhileGated, LegacyBackdrop, SiteChrome } from "@/components/coming-soon/SiteGate";
 import SkipToContent from "@/components/SkipToContent";
 import { Analytics } from "@vercel/analytics/next";
 import { WebVitals } from "@/app/components/WebVitals";
@@ -22,11 +22,19 @@ const inter = Inter({
   display: 'swap',
 });
 
+const schibsted = Schibsted_Grotesk({
+  subsets: ["latin"],
+  weight: ["400", "600", "800"],
+  variable: '--font-schibsted',
+  display: 'swap',
+});
+
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   maximumScale: 5,
   userScalable: true,
+  themeColor: '#fbf8f2',
 }
 
 // Root layout metadata - no canonical set here.
@@ -61,20 +69,11 @@ export const metadata: Metadata = {
     siteName: "RecXchange",
     title: "RecXchange | The Split-Fee Recruitment Marketplace",
     description: "The recruiter network where 15,000+ recruiters partner on placements and split fees automatically. Access 270M candidates and $750K+ in live placement fees.",
-    images: [
-      {
-        url: "https://haaqtnq6favvrbuh.public.blob.vercel-storage.com/REX-Icon-GW-Small-25.png",
-        width: 1200,
-        height: 630,
-        alt: "RecXchange - The Split-Fee Recruitment Marketplace",
-      },
-    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "RecXchange | The Split-Fee Recruitment Marketplace",
     description: "The recruiter network where thousands of recruiters partner on placements and split fees automatically. Platform at app.recxchange.io",
-    images: ["https://haaqtnq6favvrbuh.public.blob.vercel-storage.com/REX-Icon-GW-Small-25.png"],
     creator: "@RecXchange",
   },
   robots: {
@@ -89,9 +88,9 @@ export const metadata: Metadata = {
     },
   },
   icons: {
-    icon: "https://haaqtnq6favvrbuh.public.blob.vercel-storage.com/REX-Icon-GW-Small-25.png",
-    shortcut: "https://haaqtnq6favvrbuh.public.blob.vercel-storage.com/REX-Icon-GW-Small-25.png",
-    apple: "https://haaqtnq6favvrbuh.public.blob.vercel-storage.com/REX-Icon-GW-Small-25.png",
+    icon: "/brand/icon-app-192.png",
+    shortcut: "/brand/icon-app-192.png",
+    apple: "/brand/icon-app-192.png",
   },
 };
 
@@ -466,12 +465,14 @@ export default function RootLayout({ children }: RootLayoutProps) {
         />
       </head>
       <body
-        className={`${inter.variable} font-sans bg-[#060312] min-h-screen antialiased overflow-x-hidden`}
+        className={`${inter.variable} ${schibsted.variable} font-sans bg-[#060312] min-h-screen antialiased overflow-x-hidden`}
       >
         <ErrorBoundary>
           <WebVitals />
 
-          <NetworkBackground />
+          <LegacyBackdrop>
+            <NetworkBackground />
+          </LegacyBackdrop>
 
           <SiteGate>
             <SkipToContent />

@@ -87,7 +87,7 @@ export default function CookieBanner() {
         className="fixed bottom-0 left-0 right-0 z-[300] p-4 sm:p-6"
       >
         <div className="max-w-5xl mx-auto">
-          <div className="bg-[#0a0a0f]/98 backdrop-blur-xl border border-cyan-400/30 rounded-2xl shadow-2xl overflow-hidden">
+          <div className="rx2 max-h-[85vh] overflow-y-auto rounded-xl border border-rx-control shadow-[0_4px_24px_rgba(11,43,44,0.08)]">
             {!showPreferences ? (
               // Simple banner view
               <div className="p-4 sm:p-6">
@@ -95,19 +95,19 @@ export default function CookieBanner() {
                   {/* Icon and Text */}
                   <div className="flex-1">
                     <div className="flex items-start gap-3 mb-3">
-                      <Cookie className="w-5 h-5 sm:w-6 sm:h-6 text-cyan-400 flex-shrink-0 mt-0.5" />
+                      <Cookie className="w-5 h-5 sm:w-6 sm:h-6 text-rx-petrol flex-shrink-0 mt-0.5" />
                       <div>
-                        <h3 className="text-white font-bold text-sm sm:text-base mb-1">
+                        <h3 className="text-rx-ink font-bold text-sm sm:text-base mb-1">
                           We use cookies
                         </h3>
-                        <p className="text-gray-400 text-xs sm:text-sm leading-relaxed">
+                        <p className="text-rx-soft text-sm leading-relaxed">
                           We use essential cookies to make our site work. With your consent, we may also use analytics cookies to improve your experience. You can customize your preferences or reject optional cookies.
                         </p>
                       </div>
                     </div>
                     <Link
                       href="/cookie-policy"
-                      className="text-cyan-400 hover:text-cyan-300 text-xs underline transition-colors"
+                      className="text-rx-petrol text-sm underline transition-colors"
                     >
                       View our Cookie Policy
                     </Link>
@@ -117,19 +117,19 @@ export default function CookieBanner() {
                   <div className="flex flex-col gap-2 sm:min-w-[200px]">
                     <button
                       onClick={acceptAll}
-                      className="w-full px-4 py-2.5 bg-gradient-to-r from-cyan-500 to-purple-500 text-white text-sm font-bold rounded-lg hover:shadow-lg transition-all"
+                      className="rx2-btn w-full"
                     >
                       Accept All
                     </button>
                     <button
                       onClick={rejectAll}
-                      className="w-full px-4 py-2.5 bg-white/10 border border-white/20 text-white text-sm font-medium rounded-lg hover:bg-white/20 transition-all"
+                      className="rx2-btn rx2-btn-quiet w-full"
                     >
                       Reject Optional
                     </button>
                     <button
                       onClick={() => setShowPreferences(true)}
-                      className="w-full px-4 py-2.5 text-gray-400 hover:text-white text-sm font-medium transition-colors flex items-center justify-center gap-2"
+                      className="w-full min-h-[44px] px-4 py-2.5 rounded-lg text-rx-petrol text-sm font-semibold hover:underline transition-colors flex items-center justify-center gap-2"
                     >
                       <Settings size={16} />
                       Customize
@@ -141,13 +141,14 @@ export default function CookieBanner() {
               // Preferences view
               <div className="p-4 sm:p-6">
                 <div className="flex items-center justify-between mb-4">
-                  <h3 className="text-white font-bold text-base sm:text-lg flex items-center gap-2">
-                    <Settings size={20} className="text-cyan-400" />
+                  <h3 className="text-rx-ink font-bold text-base sm:text-lg flex items-center gap-2">
+                    <Settings size={20} className="text-rx-petrol" />
                     Cookie Preferences
                   </h3>
                   <button
                     onClick={() => setShowPreferences(false)}
-                    className="text-gray-400 hover:text-white transition-colors"
+                    aria-label="Close cookie preferences"
+                    className="flex h-11 w-11 items-center justify-center rounded-lg text-rx-ink hover:bg-rx-mint transition-colors"
                   >
                     <X size={20} />
                   </button>
@@ -155,59 +156,61 @@ export default function CookieBanner() {
 
                 <div className="space-y-4 mb-6">
                   {/* Necessary Cookies */}
-                  <div className="flex items-start justify-between gap-4 p-4 bg-white/5 border border-white/10 rounded-lg">
+                  <div className="flex items-start justify-between gap-4 p-4 bg-rx-surface border border-rx-hairline rounded-lg">
                     <div className="flex-1">
-                      <h4 className="text-white font-semibold text-sm mb-1">
+                      <h4 className="text-rx-ink font-semibold text-sm mb-1">
                         Necessary Cookies
                       </h4>
-                      <p className="text-gray-400 text-xs leading-relaxed">
+                      <p className="text-rx-soft text-sm leading-relaxed">
                         Essential for the website to function. Cannot be disabled.
                       </p>
                     </div>
                     <div className="flex items-center">
-                      <span className="text-xs text-gray-500 font-medium">Always Active</span>
+                      <span className="text-sm text-rx-soft font-medium">Always Active</span>
                     </div>
                   </div>
 
                   {/* Analytics Cookies */}
-                  <div className="flex items-start justify-between gap-4 p-4 bg-white/5 border border-white/10 rounded-lg">
+                  <div className="flex items-start justify-between gap-4 p-4 bg-rx-surface border border-rx-hairline rounded-lg">
                     <div className="flex-1">
-                      <h4 className="text-white font-semibold text-sm mb-1">
+                      <h4 className="text-rx-ink font-semibold text-sm mb-1">
                         Analytics Cookies
                       </h4>
-                      <p className="text-gray-400 text-xs leading-relaxed">
+                      <p className="text-rx-soft text-sm leading-relaxed">
                         Help us understand how visitors interact with our website (Vercel Analytics, funnel tracking).
                       </p>
                     </div>
                     <label className="relative inline-flex items-center cursor-pointer">
                       <input
                         type="checkbox"
+                        aria-label="Analytics cookies"
                         checked={preferences.analytics}
                         onChange={(e) => setPreferences({ ...preferences, analytics: e.target.checked })}
                         className="sr-only peer"
                       />
-                      <div className="w-11 h-6 bg-gray-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-gradient-to-r peer-checked:from-cyan-500 peer-checked:to-purple-500"></div>
+                      <div className="w-11 h-6 bg-rx-control rounded-full peer-focus-visible:outline peer-focus-visible:outline-[3px] peer-focus-visible:outline-offset-2 peer-focus-visible:outline-rx-petrol peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-rx-petrol"></div>
                     </label>
                   </div>
 
                   {/* Marketing Cookies */}
-                  <div className="flex items-start justify-between gap-4 p-4 bg-white/5 border border-white/10 rounded-lg">
+                  <div className="flex items-start justify-between gap-4 p-4 bg-rx-surface border border-rx-hairline rounded-lg">
                     <div className="flex-1">
-                      <h4 className="text-white font-semibold text-sm mb-1">
+                      <h4 className="text-rx-ink font-semibold text-sm mb-1">
                         Marketing Cookies
                       </h4>
-                      <p className="text-gray-400 text-xs leading-relaxed">
+                      <p className="text-rx-soft text-sm leading-relaxed">
                         Used to track visitors across websites for advertising purposes (currently not used).
                       </p>
                     </div>
                     <label className="relative inline-flex items-center cursor-pointer">
                       <input
                         type="checkbox"
+                        aria-label="Marketing cookies"
                         checked={preferences.marketing}
                         onChange={(e) => setPreferences({ ...preferences, marketing: e.target.checked })}
                         className="sr-only peer"
                       />
-                      <div className="w-11 h-6 bg-gray-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-gradient-to-r peer-checked:from-cyan-500 peer-checked:to-purple-500"></div>
+                      <div className="w-11 h-6 bg-rx-control rounded-full peer-focus-visible:outline peer-focus-visible:outline-[3px] peer-focus-visible:outline-offset-2 peer-focus-visible:outline-rx-petrol peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-rx-petrol"></div>
                     </label>
                   </div>
                 </div>
@@ -215,13 +218,13 @@ export default function CookieBanner() {
                 <div className="flex flex-col sm:flex-row gap-2">
                   <button
                     onClick={savePreferences}
-                    className="flex-1 px-4 py-2.5 bg-gradient-to-r from-cyan-500 to-purple-500 text-white text-sm font-bold rounded-lg hover:shadow-lg transition-all"
+                    className="rx2-btn flex-1"
                   >
                     Save Preferences
                   </button>
                   <button
                     onClick={acceptAll}
-                    className="flex-1 px-4 py-2.5 bg-white/10 border border-white/20 text-white text-sm font-medium rounded-lg hover:bg-white/20 transition-all"
+                    className="rx2-btn rx2-btn-quiet flex-1"
                   >
                     Accept All
                   </button>
