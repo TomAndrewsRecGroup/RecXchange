@@ -25,6 +25,12 @@ export function SiteChrome({ children }: { children: ReactNode }) {
   return GATE_ON && isLegal(pathname) ? null : <>{children}</>;
 }
 
+/** The old moving background: only for pages not yet in the 2.0 look. */
+export function LegacyBackdrop({ children }: { children: ReactNode }) {
+  const pathname = usePathname();
+  return GATE_ON || isLegal(pathname) ? null : <>{children}</>;
+}
+
 /** Anything that should not appear behind the popup, such as the cookie banner. */
 export function HiddenWhileGated({ children }: { children: ReactNode }) {
   const pathname = usePathname();
@@ -43,7 +49,7 @@ export default function SiteGate({ children }: { children: ReactNode }) {
       {GATE_ON && legal && (
         <a
           href="/"
-          className="glass-strong fixed left-4 top-4 z-50 rounded-xl px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:border-[var(--rx-violet)]"
+          className="rx2 fixed left-4 top-4 z-50 rounded-lg border border-rx-petrol px-4 py-3 text-sm font-semibold !text-rx-petrol transition-colors hover:!bg-rx-mint focus-visible:outline-rx-petrol"
         >
           ← Back to RecXchange 2.0
         </a>
@@ -68,33 +74,34 @@ function ComingSoonDialog() {
       aria-labelledby="coming-soon-title"
       aria-describedby="coming-soon-intro"
       tabIndex={-1}
-      className="fixed inset-0 z-[1000] overflow-y-auto overscroll-contain bg-[#060312]/75 backdrop-blur-md focus:outline-none"
+      className="rx2 fixed inset-0 z-[1000] overflow-y-auto overscroll-contain focus:outline-none"
     >
       {/* Server-rendered, so the page is locked before any script runs */}
       <style>{'html,body{overflow:hidden!important}'}</style>
       <div className="flex min-h-full items-center justify-center p-4 sm:p-6">
-        <div className="grad-border w-full max-w-xl rounded-2xl p-6 shadow-[0_8px_60px_rgba(139,92,246,0.3)] sm:p-9">
+        <div className="w-full max-w-xl rounded-xl border border-rx-hairline bg-rx-surface p-6 sm:p-9">
           <div className="mb-6 text-center">
             <Image
-              src="https://haaqtnq6favvrbuh.public.blob.vercel-storage.com/REX-Main-Logo-25.png"
+              src="/brand/logo-petrol.png"
               alt="RecXchange"
-              width={150}
-              height={40}
-              className="mx-auto mb-6 h-auto w-[140px]"
+              width={600}
+              height={244}
+              className="mx-auto mb-6 h-auto w-[168px]"
+              sizes="168px"
               priority
             />
-            <p className="mb-3 text-xs font-bold uppercase tracking-[0.22em] grad-text">
+            <p className="mb-2 text-base font-semibold text-rx-petrol">
               Coming soon
             </p>
             <h2
               id="coming-soon-title"
-              className="text-3xl font-extrabold tracking-tight text-white sm:text-4xl"
+              className="text-3xl font-extrabold tracking-tight text-rx-ink sm:text-4xl"
             >
-              RecXchange <span className="grad-text">2.0</span> is on its way
+              RecXchange <span className="text-rx-petrol">2.0</span> is on its way
             </h2>
             <p
               id="coming-soon-intro"
-              className="mx-auto mt-3 max-w-md [text-wrap:balance] text-sm leading-relaxed text-[var(--rx-muted)] sm:text-base"
+              className="mx-auto mt-3 max-w-md [text-wrap:balance] text-base leading-relaxed text-rx-soft"
             >
               We&apos;re building the next version of RecXchange. Join the list
               and we&apos;ll keep you posted on progress and what&apos;s to come.
@@ -105,7 +112,7 @@ function ComingSoonDialog() {
 
           <nav
             aria-label="Legal"
-            className="mt-6 flex flex-wrap justify-center gap-x-5 gap-y-2 text-xs text-[var(--rx-muted)]"
+            className="mt-6 flex flex-wrap justify-center gap-x-5 gap-y-1 text-sm text-rx-petrol"
           >
             {LEGAL_LINKS.map((l) => (
               <a
@@ -113,7 +120,7 @@ function ComingSoonDialog() {
                 href={l.href}
                 target="_blank"
                 rel="noopener"
-                className="transition-colors hover:text-white"
+                className="py-1.5 underline-offset-4 hover:underline"
               >
                 {l.label}
               </a>

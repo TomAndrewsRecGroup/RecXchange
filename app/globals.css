@@ -28,7 +28,21 @@
   /* Semantic */
   --rx-live: #34d399;
 
-  /* Signature gradient */
+  /* RecXchange 2.0 palette - docs/superpowers/specs/2026-12-23-petrol-coral-rebrand-design.md */
+  --rx-ground: #fbf8f2;
+  --rx-surface: #ffffff;
+  --rx-ink: #0b2b2c;
+  --rx-ink-soft: #4d6263;
+  --rx-petrol: #0e4a4b;
+  --rx-mint: #cfe5df;
+  --rx-coral: #ff7a4d;
+  --rx-coral-hover: #ff9470;
+  --rx-hairline: rgba(11, 43, 44, 0.14);
+  --rx-control: #6f8586;
+  --rx-error: #b3261e;
+  --rx-success: #1f6b45;
+
+  /* Signature gradient (retired in release 2) */
   --rx-grad: linear-gradient(100deg, #8b5cf6 0%, #3b82f6 55%, #22d3ee 100%);
   --rx-grad-hot: linear-gradient(100deg, #d946ef 0%, #8b5cf6 45%, #3b82f6 100%);
 }
@@ -306,6 +320,62 @@ body {
   outline: 2px solid var(--rx-cyan);
   outline-offset: 2px;
   border-radius: 2px;
+}
+
+/* ── RecXchange 2.0 surfaces ── */
+.rx2 {
+  background-color: var(--rx-ground);
+  color: var(--rx-ink);
+  font-family: var(--font-schibsted), system-ui, sans-serif;
+  color-scheme: light;
+}
+
+.rx2 *:focus-visible {
+  outline: 3px solid var(--rx-petrol);
+  outline-offset: 2px;
+}
+
+.rx2 ::selection {
+  background: var(--rx-mint);
+  color: var(--rx-ink);
+}
+
+.rx2,
+.rx2 * {
+  scrollbar-color: var(--rx-control) var(--rx-ground);
+}
+
+.rx2-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 12px 24px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: var(--rx-coral);
+  color: var(--rx-ink);
+  font-weight: 600;
+  transition: background-color 0.15s;
+}
+
+.rx2-btn:hover {
+  background: var(--rx-coral-hover);
+}
+
+.rx2-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.rx2-btn-quiet {
+  background: transparent;
+  border-color: var(--rx-petrol);
+  color: var(--rx-petrol);
+}
+
+.rx2-btn-quiet:hover {
+  background: var(--rx-mint);
 }
 
 /* Screen Reader Only */

@@ -1,6 +1,6 @@
 # Petrol and coral rebrand
 
-Status: awaiting Tom's approval. Direction A chosen by Tom on 23 Dec 2026 from the colour review.
+Status: approved by Tom on 23 Dec 2026.
 
 ## Why
 The purple/blue gradient on near-black is now the default look of AI-built sites. White text on the main button fails contrast (1.81:1 at the cyan end), and the blog, legal pages and email code run an older neon style, so the site looks like two brands. RecXchange 2.0 should relaunch with one look that signals trust and has one obvious action.
