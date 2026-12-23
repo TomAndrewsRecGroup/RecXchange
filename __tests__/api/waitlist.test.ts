@@ -14,7 +14,6 @@ const valid = {
   name: 'Sam Lee',
   email: 'Sam@Example.com',
   role: 'recruiter',
-  interest: '',
   consent: true,
 };
 const post = (body: unknown) =>
@@ -40,7 +39,6 @@ test('stores a normalised sign-up and notifies support', async () => {
   expect(JSON.parse(fetchMock.mock.calls[0][1].body)).toEqual({
     ...valid,
     email: 'sam@example.com',
-    interest: null,
   });
   expect(send).toHaveBeenCalledTimes(1);
 });
@@ -49,7 +47,6 @@ test.each([
   ['no name', { ...valid, name: ' ' }],
   ['bad email', { ...valid, email: 'nope' }],
   ['no consent', { ...valid, consent: false }],
-  ['long message', { ...valid, interest: 'x'.repeat(1001) }],
   ['null body', null],
   ['malformed JSON', '{'],
 ])('rejects %s without saving', async (_label, body) => {

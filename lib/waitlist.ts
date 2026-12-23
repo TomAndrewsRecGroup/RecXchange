@@ -7,7 +7,6 @@ export interface Signup {
   name: string;
   email: string;
   role: SignupRole;
-  interest: string | null;
   consent: true;
 }
 
@@ -29,14 +28,10 @@ export function parseSignup(
   >;
   const name = clean(b.name);
   const email = clean(b.email).toLowerCase();
-  const interest = clean(b.interest);
 
   if (!name || name.length > 120) return { error: 'Please enter your name.' };
   if (email.length > 254 || !EMAIL_RE.test(email)) {
     return { error: 'Please enter a valid email address.' };
-  }
-  if (interest.length > 1000) {
-    return { error: 'Please keep your message under 1,000 characters.' };
   }
   if (b.consent !== true) {
     return { error: 'Please tick the box so we can email you updates.' };
@@ -49,7 +44,6 @@ export function parseSignup(
       role: ROLES.includes(b.role as SignupRole)
         ? (b.role as SignupRole)
         : 'other',
-      interest: interest || null,
       consent: true,
     },
   };

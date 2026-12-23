@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { Check } from 'lucide-react';
 import { SUPPORT_EMAIL } from '@/lib/redesign/site';
 
 type Status = 'idle' | 'sending' | 'sent' | 'error';
@@ -13,6 +14,13 @@ const ROLES = [
   { value: 'recruiter', label: 'Recruiter' },
   { value: 'employer', label: 'Employer' },
   { value: 'other', label: 'Other' },
+];
+
+const SNEAK_PEEK = [
+  'Split Fees with other Recruiters',
+  'Direct Roles sent to you to work on',
+  'Referral Platform',
+  'External Licences',
 ];
 
 export default function WaitlistForm() {
@@ -133,20 +141,29 @@ export default function WaitlistForm() {
         </div>
       </fieldset>
 
-      <div>
-        <label htmlFor="waitlist-interest" className={labelClasses}>
-          What do you want to see in 2.0?{' '}
-          <span className="font-normal text-[var(--rx-muted)]">(optional)</span>
-        </label>
-        <textarea
-          id="waitlist-interest"
-          name="interest"
-          rows={2}
-          maxLength={1000}
-          className={inputClasses}
-          placeholder="A feature, a fix, an idea…"
-        />
-      </div>
+      <section aria-labelledby="sneak-peek" className="glass rounded-xl p-4">
+        <h3
+          id="sneak-peek"
+          className="mb-3 text-xs font-bold uppercase tracking-[0.22em] grad-text"
+        >
+          Sneak Peek
+        </h3>
+        <ul className="grid gap-x-4 gap-y-2.5 sm:grid-cols-2">
+          {SNEAK_PEEK.map((item) => (
+            <li
+              key={item}
+              className="flex items-start gap-2 text-sm leading-snug text-[var(--rx-text)]"
+            >
+              <Check
+                size={16}
+                aria-hidden="true"
+                className="mt-0.5 flex-shrink-0 text-[var(--rx-cyan)]"
+              />
+              {item}
+            </li>
+          ))}
+        </ul>
+      </section>
 
       <label className="flex cursor-pointer items-start gap-3 text-sm leading-relaxed text-[var(--rx-muted)]">
         <input

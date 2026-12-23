@@ -18,7 +18,6 @@ async function notify(signup: Signup): Promise<boolean> {
         `Name: ${signup.name}`,
         `Email: ${signup.email}`,
         `Role: ${signup.role}`,
-        `Wants to see: ${signup.interest ?? '-'}`,
         'Agreed to email updates: yes',
       ].join('\n'),
     });

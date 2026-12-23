@@ -5,7 +5,8 @@
 **Behaviour**
 - Every page is covered by a popup that cannot be closed (no X, Escape, backdrop click, tabbing or scrolling past it).
 - Full block: no sign-in link (owner's decision, 2026-12-22).
-- Form: name, email, recruiter/employer, optional "what do you want to see in 2.0?", required consent, honeypot.
+- Form: name, email, recruiter/employer/other, required consent, honeypot.
+- "Sneak Peek" panel in the form listing four 2.0 features (replaced the free-text question, 2026-12-23).
 - `/privacy`, `/terms`, `/cookie-policy` and `/gdpr` stay readable, with the site header, employer card and footer removed.
 - Page content stays in the HTML underneath, to limit the effect on search.
 - Off switch: `NEXT_PUBLIC_COMING_SOON=off`, then redeploy.
