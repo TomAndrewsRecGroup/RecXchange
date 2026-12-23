@@ -47,8 +47,12 @@ export default function SiteGate({ children }: { children: ReactNode }) {
       {/* inert: no clicks, focus or screen-reader access under the popup */}
       <div inert={gated}>{children}</div>
       {/* The page body is still dark for unconverted pages */}
-      {(GATE_ON || legal) && (
-        <style>{'body{background:var(--rx-ground)!important}'}</style>
+      {GATE_ON && (
+        <style>
+          {
+            'html{scrollbar-color:var(--rx-control) var(--rx-ground)}body{background:var(--rx-ground)!important}'
+          }
+        </style>
       )}
       {GATE_ON && legal && (
         <a
