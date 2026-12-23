@@ -19,17 +19,22 @@ export default function ComparisonTable({
 }) {
   return (
     <Reveal>
-      <div className="overflow-x-auto rounded-2xl border border-[var(--rx-line)]">
+      <div
+        className="overflow-x-auto rounded-xl border border-rx-hairline"
+        role="region"
+        aria-label={`RecXchange compared with ${otherName}`}
+        tabIndex={0}
+      >
         <table className="w-full min-w-[560px] border-collapse text-sm">
           <thead>
-            <tr className="bg-white/[0.05]">
-              <th className="px-5 py-4 text-left text-xs font-bold uppercase tracking-[0.14em] text-[var(--rx-faint)]">
+            <tr className="bg-rx-mint">
+              <th className="px-5 py-4 text-left text-base font-semibold text-rx-soft">
                 &nbsp;
               </th>
-              <th className="px-5 py-4 text-left text-sm font-extrabold grad-text">
+              <th className="px-5 py-4 text-left text-sm font-extrabold text-rx-petrol">
                 RecXchange
               </th>
-              <th className="px-5 py-4 text-left text-sm font-bold text-white">
+              <th className="px-5 py-4 text-left text-sm font-bold text-rx-ink">
                 {otherName}
               </th>
             </tr>
@@ -38,18 +43,18 @@ export default function ComparisonTable({
             {rows.map((row) => (
               <tr
                 key={row.label}
-                className="border-t border-[var(--rx-line)] bg-white/[0.02]"
+                className="border-t border-rx-hairline bg-rx-surface"
               >
                 <th
                   scope="row"
-                  className="px-5 py-4 text-left align-top font-semibold text-white whitespace-nowrap"
+                  className="px-5 py-4 text-left align-top font-semibold text-rx-ink whitespace-nowrap"
                 >
                   {row.label}
                 </th>
-                <td className="px-5 py-4 align-top text-[var(--rx-text)]">
+                <td className="px-5 py-4 align-top text-rx-ink">
                   {row.recxchange}
                 </td>
-                <td className="px-5 py-4 align-top text-[var(--rx-muted)]">
+                <td className="px-5 py-4 align-top text-rx-soft">
                   {row.other}
                 </td>
               </tr>

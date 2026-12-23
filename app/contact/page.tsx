@@ -21,7 +21,7 @@ export default function ContactPage() {
             eyebrow="Contact"
             title={
               <>
-                Talk to a <span className="grad-text">human</span>
+                Talk to a <span className="text-rx-petrol">human</span>
               </>
             }
             sub="Hiring for a role, joining as a recruiter, or anything in between - send it over and we'll reply within one business day."
@@ -37,11 +37,11 @@ export default function ContactPage() {
 
       <section className="mx-auto max-w-2xl px-4 sm:px-6 pb-24 text-center">
         <Reveal delay={160}>
-          <p className="text-sm text-[var(--rx-muted)]">
+          <p className="text-sm text-rx-soft">
             Prefer email? Write to{' '}
             <a
               href={`mailto:${SUPPORT_EMAIL}`}
-              className="font-semibold grad-text hover:underline"
+              className="font-semibold text-rx-petrol hover:underline"
             >
               {SUPPORT_EMAIL}
             </a>

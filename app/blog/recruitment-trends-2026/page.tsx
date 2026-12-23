@@ -20,9 +20,9 @@ export const metadata: Metadata = {
     description: "AI matching, recruiter collaboration networks, cost-per-hire pressure, skills shortages. The key trends shaping hiring in 2026.",
     url: "https://recxchange.io/blog/recruitment-trends-2026",
     type: "article",
-    images: [{ url: "https://haaqtnq6favvrbuh.public.blob.vercel-storage.com/REX-Icon-GW-Small-25.png", width: 1200, height: 630, alt: "Recruitment Trends 2026" }]
+    images: [{ url: "https://recxchange.io/opengraph-image", width: 1200, height: 630, alt: "Recruitment Trends 2026" }]
   },
-  twitter: { card: "summary_large_image", title: "Recruitment Trends 2026", description: "AI matching, recruiter collaboration, cost pressure, skills shortages. Key trends for hiring in 2026.", images: ["https://haaqtnq6favvrbuh.public.blob.vercel-storage.com/REX-Icon-GW-Small-25.png"], creator: "@RecXchange" }
+  twitter: { card: "summary_large_image", title: "Recruitment Trends 2026", description: "AI matching, recruiter collaboration, cost pressure, skills shortages. Key trends for hiring in 2026.", images: ["https://recxchange.io/opengraph-image"], creator: "@RecXchange" }
 };
 
 export default function RecruitmentTrends2026Page() {
@@ -108,43 +108,43 @@ export default function RecruitmentTrends2026Page() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
-      <main className="relative bg-[#0a0a0f] min-h-screen">
+      <div className="relative min-h-screen">
         <div className="max-w-3xl mx-auto px-6 py-24">
-          <p className="text-cyan-400 text-sm font-bold uppercase tracking-widest mb-4">2026 Trends</p>
-          <h1 className="text-4xl md:text-5xl font-black text-white mb-6">Recruitment Trends 2026: What Hiring Managers Need to Know</h1>
-          <p className="text-gray-400 text-sm mb-10">Published: January 2026 &nbsp;·&nbsp; Updated: March 2026 &nbsp;·&nbsp; 9 min read</p>
+          <p className="text-rx-petrol text-sm font-bold mb-4">2026 Trends</p>
+          <h1 className="text-4xl md:text-5xl font-extrabold text-rx-ink mb-6">Recruitment Trends 2026: What Hiring Managers Need to Know</h1>
+          <p className="text-rx-soft text-sm mb-10">Published: January 2026 &nbsp;·&nbsp; Updated: March 2026 &nbsp;·&nbsp; 9 min read</p>
 
-          <p className="text-gray-300 text-lg mb-12 leading-relaxed">
+          <p className="text-rx-ink text-lg mb-12 leading-relaxed">
             The recruitment market in 2026 is being shaped by converging pressures: AI disruption, cost scrutiny, deepening skills shortages, and a structural shift in how organisations access specialist talent. Here are the six trends every hiring manager and talent leader needs to understand, and how to position your organisation to respond.
           </p>
 
           <div className="space-y-10">
             {trends.map((t) => (
               <div key={t.number} className="flex gap-6">
-                <span className="text-cyan-400 font-black text-2xl leading-none mt-1 shrink-0">{t.number}</span>
+                <span className="text-rx-petrol font-extrabold text-2xl leading-none mt-1 shrink-0">{t.number}</span>
                 <div>
-                  <h2 className="text-xl font-bold text-white mb-3">{t.title}</h2>
-                  <p className="text-gray-300 leading-relaxed">{t.body}</p>
+                  <h2 className="text-xl font-bold text-rx-ink mb-3">{t.title}</h2>
+                  <p className="text-rx-ink leading-relaxed">{t.body}</p>
                 </div>
               </div>
             ))}
           </div>
 
-          <div className="mt-10 mb-8 p-5 rounded-2xl border border-white/10 bg-white/[0.02] flex flex-col sm:flex-row gap-4 items-start">
-            <div className="w-12 h-12 rounded-full bg-cyan-500/10 border border-cyan-400/20 flex items-center justify-center text-cyan-400 font-bold text-lg flex-shrink-0">TA</div>
+          <div className="mt-10 mb-8 p-5 rounded-xl border border-rx-hairline bg-rx-surface flex flex-col sm:flex-row gap-4 items-start">
+            <div className="w-12 h-12 rounded-full bg-rx-mint border border-rx-hairline flex items-center justify-center text-rx-petrol font-bold text-lg flex-shrink-0">TA</div>
             <div>
-              <p className="text-white font-bold text-sm mb-1">Tom Andrews</p>
-              <p className="text-gray-400 text-xs mb-2">CEO and Co-Founder, RecXchange</p>
-              <p className="text-gray-500 text-xs leading-relaxed">Tom has spent over 14 years in specialist recruitment across building materials, industrial engineering, M&amp;E, and mental health sectors. He co-founded RecXchange to give independent and specialist recruiters a better way to collaborate, split fees, and make more placements without the politics of traditional agency networks.</p>
+              <p className="text-rx-ink font-bold text-sm mb-1">Tom Andrews</p>
+              <p className="text-rx-soft text-xs mb-2">CEO and Co-Founder, RecXchange</p>
+              <p className="text-rx-soft text-xs leading-relaxed">Tom has spent over 14 years in specialist recruitment across building materials, industrial engineering, M&amp;E, and mental health sectors. He co-founded RecXchange to give independent and specialist recruiters a better way to collaborate, split fees, and make more placements without the politics of traditional agency networks.</p>
             </div>
           </div>
 
-          <div className="mt-16 p-6 rounded-2xl border border-cyan-400/20 bg-cyan-400/5">
-            <p className="text-cyan-400 font-bold mb-2">Stay ahead of the trends with RecXchange.</p>
-            <p className="text-gray-300 text-sm">AI-powered matching, global specialist networks, zero upfront cost, dedicated Account Manager. RecXchange is built for how the best organisations hire in 2026.</p>
+          <div className="mt-16 p-6 rounded-xl border border-rx-hairline bg-rx-mint">
+            <p className="text-rx-petrol font-bold mb-2">Stay ahead of the trends with RecXchange.</p>
+            <p className="text-rx-ink text-sm">AI-powered matching, global specialist networks, zero upfront cost, dedicated Account Manager. RecXchange is built for how the best organisations hire in 2026.</p>
           </div>
         </div>
-      </main>
+      </div>
     </>
   );
 }

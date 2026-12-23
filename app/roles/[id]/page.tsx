@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { MapPin, Briefcase, Clock } from 'lucide-react';
 import Reveal from '@/components/redesign/Reveal';
-import { GradientButton, GhostButton } from '@/components/redesign/ui';
+import { PrimaryButton, QuietButton } from '@/components/redesign/ui';
 import {
   formatSalary,
   formatSplit,
@@ -150,7 +150,7 @@ export default async function RoleDetailPage({ params }: PageProps) {
           <nav aria-label="Breadcrumb" className="mb-8">
             <Link
               href="/roles"
-              className="text-sm font-semibold text-[var(--rx-muted)] hover:text-white transition-colors"
+              className="text-sm font-semibold text-rx-soft hover:text-rx-petrol transition-colors"
             >
               ← All live roles
             </Link>
@@ -160,29 +160,31 @@ export default async function RoleDetailPage({ params }: PageProps) {
         {/* Header card */}
         <Reveal delay={80}>
           <header
-            className={`rounded-2xl p-7 sm:p-9 ${isDirect ? 'grad-border-hot' : 'glass'}`}
+            className={`rounded-xl p-7 sm:p-9 ${isDirect ? 'rx2-band' : 'border border-rx-hairline bg-rx-surface'}`}
           >
             <div className="flex flex-wrap items-center gap-2 mb-4">
               <span
-                className={`rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-[0.14em] bg-white/[0.07] ${
-                  isDirect ? 'grad-text-hot' : 'grad-text'
+                className={`rounded-full px-3 py-1 text-[13px] font-bold ${
+                  isDirect
+                    ? 'bg-rx-coral text-[var(--rx-on-coral)]'
+                    : 'bg-rx-mint text-rx-petrol'
                 }`}
               >
                 {isDirect ? 'RecX Direct' : 'Xchange'}
               </span>
-              <span className="rounded-full bg-white/[0.07] px-3 py-1 text-[11px] font-semibold text-[var(--rx-muted)]">
+              <span className="rounded-full bg-rx-mint px-3 py-1 text-[13px] font-semibold text-rx-soft">
                 {role.roleType === 'permanent' ? 'Permanent' : role.roleType}
               </span>
-              <span className="rounded-full bg-white/[0.07] px-3 py-1 text-[11px] font-semibold text-[var(--rx-muted)] capitalize">
+              <span className="rounded-full bg-rx-mint px-3 py-1 text-[13px] font-semibold text-rx-soft capitalize">
                 {role.seniorityLevel} level
               </span>
             </div>
 
-            <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-white [text-wrap:balance]">
+            <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-rx-ink [text-wrap:balance]">
               {role.title}
             </h1>
 
-            <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm text-[var(--rx-muted)]">
+            <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm text-rx-soft">
               <span className="inline-flex items-center gap-1.5">
                 <MapPin size={14} aria-hidden="true" />
                 {role.location} ·{' '}
@@ -203,33 +205,33 @@ export default async function RoleDetailPage({ params }: PageProps) {
         {/* Money facts */}
         <Reveal delay={160}>
           <div className="mt-5 grid gap-4 sm:grid-cols-2">
-            <div className="glass rounded-2xl p-6">
-              <p className="text-[11px] uppercase tracking-[0.16em] text-[var(--rx-faint)] mb-1">
+            <div className="border border-rx-hairline bg-rx-surface rounded-xl p-6">
+              <p className="text-[13px] text-rx-soft mb-1">
                 Salary range
               </p>
-              <p className="text-2xl font-extrabold text-white tabular-nums">
+              <p className="text-2xl font-extrabold text-rx-ink">
                 {formatSalary(role.salaryMin, role.salaryMax, role.salaryCurrency)}
               </p>
-              <p className="mt-1 text-xs text-[var(--rx-muted)]">per year</p>
+              <p className="mt-1 text-xs text-rx-soft">per year</p>
             </div>
             {role.splitAmount && role.splitCurrency ? (
-              <div className="grad-border-hot rounded-2xl p-6">
-                <p className="text-[11px] uppercase tracking-[0.16em] text-[var(--rx-faint)] mb-1">
+              <div className="rx2-band rounded-xl p-6">
+                <p className="text-[13px] text-rx-soft mb-1">
                   Your split fee
                 </p>
-                <p className="text-2xl font-extrabold grad-text-hot tabular-nums">
+                <p className="text-2xl font-extrabold text-rx-petrol">
                   {formatSplit(role.splitAmount, role.splitCurrency)}
                 </p>
-                <p className="mt-1 text-xs text-[var(--rx-muted)]">
+                <p className="mt-1 text-xs text-rx-soft">
                   paid to the recruiter who delivers the placed candidate
                 </p>
               </div>
             ) : (
-              <div className="glass rounded-2xl p-6">
-                <p className="text-[11px] uppercase tracking-[0.16em] text-[var(--rx-faint)] mb-1">
+              <div className="border border-rx-hairline bg-rx-surface rounded-xl p-6">
+                <p className="text-[13px] text-rx-soft mb-1">
                   Split terms
                 </p>
-                <p className="text-lg font-bold text-white">
+                <p className="text-lg font-bold text-rx-ink">
                   Agreed on partnership
                 </p>
               </div>
@@ -239,12 +241,12 @@ export default async function RoleDetailPage({ params }: PageProps) {
 
         {/* Description */}
         <Reveal delay={220}>
-          <section className="glass rounded-2xl mt-5 p-7 sm:p-9">
-            <h2 className="text-lg font-bold text-white mb-3">About the role</h2>
-            <p className="text-[15px] leading-relaxed text-[var(--rx-muted)]">
+          <section className="border border-rx-hairline bg-rx-surface rounded-xl mt-5 p-7 sm:p-9">
+            <h2 className="text-lg font-bold text-rx-ink mb-3">About the role</h2>
+            <p className="text-[15px] leading-relaxed text-rx-soft">
               {role.descriptionSnippet}
             </p>
-            <p className="mt-4 text-sm text-[var(--rx-faint)]">
+            <p className="mt-4 text-sm text-rx-soft">
               Full client details, the complete brief, and the split-fee
               agreement are available on the platform once you express interest
               in this role.
@@ -254,27 +256,27 @@ export default async function RoleDetailPage({ params }: PageProps) {
 
         {/* How claiming works */}
         <Reveal delay={280}>
-          <section className="glass rounded-2xl mt-5 p-7 sm:p-9">
-            <h2 className="text-lg font-bold text-white mb-4">
+          <section className="border border-rx-hairline bg-rx-surface rounded-xl mt-5 p-7 sm:p-9">
+            <h2 className="text-lg font-bold text-rx-ink mb-4">
               How to work this role
             </h2>
-            <ol className="space-y-3 text-sm text-[var(--rx-muted)] list-none p-0">
+            <ol className="space-y-3 text-sm text-rx-soft list-none p-0">
               <li className="flex gap-3">
-                <span className="font-extrabold grad-text tabular-nums">1.</span>
+                <span className="font-extrabold text-rx-petrol">1.</span>
                 Join RecXchange and open this role on the platform.
               </li>
               <li className="flex gap-3">
-                <span className="font-extrabold grad-text tabular-nums">2.</span>
+                <span className="font-extrabold text-rx-petrol">2.</span>
                 Accept the split-fee agreement. Terms are locked before any
                 candidate details are exchanged.
               </li>
               <li className="flex gap-3">
-                <span className="font-extrabold grad-text tabular-nums">3.</span>
+                <span className="font-extrabold text-rx-petrol">3.</span>
                 Submit your candidate. Every submission is timestamped, so your
                 ownership is protected.
               </li>
               <li className="flex gap-3">
-                <span className="font-extrabold grad-text tabular-nums">4.</span>
+                <span className="font-extrabold text-rx-petrol">4.</span>
                 They place, you get paid your agreed share.
               </li>
             </ol>
@@ -284,12 +286,12 @@ export default async function RoleDetailPage({ params }: PageProps) {
         {/* CTA */}
         <Reveal delay={340}>
           <div className="mt-8 flex flex-col sm:flex-row gap-4 justify-center">
-            <GradientButton href={APP_REGISTER_URL} external size="lg">
+            <PrimaryButton href={APP_REGISTER_URL} external size="lg">
               Submit a candidate to this role
-            </GradientButton>
-            <GhostButton href="/roles" size="lg">
+            </PrimaryButton>
+            <QuietButton href="/roles" size="lg">
               Browse more roles
-            </GhostButton>
+            </QuietButton>
           </div>
         </Reveal>
       </div>

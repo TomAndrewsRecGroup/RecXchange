@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Reveal from '@/components/redesign/Reveal';
 import ComparisonTable from '@/components/redesign/ComparisonTable';
-import { GradientButton, SectionHeading } from '@/components/redesign/ui';
+import { PrimaryButton, SectionHeading } from '@/components/redesign/ui';
 
 export const metadata: Metadata = {
   title: 'RecXchange vs Job Boards | Applicants vs Delivered Candidates',
@@ -48,7 +48,7 @@ export default function VsJobBoardsPage() {
             eyebrow="Comparison"
             title={
               <>
-                RecXchange <span className="grad-text">vs job boards</span>
+                RecXchange <span className="text-rx-petrol">vs job boards</span>
               </>
             }
             sub="A job board sells you visibility and leaves the work to you. RecXchange sells you nothing upfront - 15,000+ recruiters deliver the candidate, and you pay only when one starts."
@@ -62,11 +62,11 @@ export default function VsJobBoardsPage() {
 
       <section className="mx-auto max-w-3xl px-4 sm:px-6 pb-24 text-center">
         <Reveal>
-          <div className="grad-border rounded-2xl p-8">
-            <h2 className="text-xl font-extrabold text-white mb-3">
+          <div className="bg-rx-mint rounded-xl p-8">
+            <h2 className="text-xl font-extrabold text-rx-ink mb-3">
               The honest verdict
             </h2>
-            <p className="text-sm leading-relaxed text-[var(--rx-muted)]">
+            <p className="text-sm leading-relaxed text-rx-soft">
               Job boards are fine for high-volume roles where active applicants
               are plentiful. For anything specialist, senior, or urgent - where
               the right person isn&apos;t reading job ads - a recruiter network
@@ -74,9 +74,9 @@ export default function VsJobBoardsPage() {
               delivers.
             </p>
             <div className="mt-6">
-              <GradientButton href="/for-employers">
+              <PrimaryButton href="/for-employers">
                 Put the network on your role
-              </GradientButton>
+              </PrimaryButton>
             </div>
           </div>
         </Reveal>

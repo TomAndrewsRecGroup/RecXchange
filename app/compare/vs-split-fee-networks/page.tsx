@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Reveal from '@/components/redesign/Reveal';
 import ComparisonTable from '@/components/redesign/ComparisonTable';
-import { GradientButton, SectionHeading } from '@/components/redesign/ui';
+import { PrimaryButton, SectionHeading } from '@/components/redesign/ui';
 import { APP_REGISTER_URL } from '@/lib/redesign/site';
 
 export const metadata: Metadata = {
@@ -53,7 +53,7 @@ export default function VsSplitFeeNetworksPage() {
             title={
               <>
                 RecXchange{' '}
-                <span className="grad-text">vs legacy split-fee networks</span>
+                <span className="text-rx-petrol">vs legacy split-fee networks</span>
               </>
             }
             sub="NPA Worldwide, Top Echelon and Recruit Alliance proved the split-fee model works. RecXchange rebuilds it with automated contracts, timestamped ownership, and employer-direct roles."
@@ -67,11 +67,11 @@ export default function VsSplitFeeNetworksPage() {
 
       <section className="mx-auto max-w-3xl px-4 sm:px-6 pb-24 text-center">
         <Reveal>
-          <div className="grad-border rounded-2xl p-8">
-            <h2 className="text-xl font-extrabold text-white mb-3">
+          <div className="bg-rx-mint rounded-xl p-8">
+            <h2 className="text-xl font-extrabold text-rx-ink mb-3">
               The honest verdict
             </h2>
-            <p className="text-sm leading-relaxed text-[var(--rx-muted)]">
+            <p className="text-sm leading-relaxed text-rx-soft">
               The established networks have long-standing member communities,
               and that history counts for something. Where RecXchange pulls
               ahead is automation - contracts, timestamps, and matching that
@@ -80,9 +80,9 @@ export default function VsSplitFeeNetworksPage() {
               offer.
             </p>
             <div className="mt-6">
-              <GradientButton href={APP_REGISTER_URL} external>
+              <PrimaryButton href={APP_REGISTER_URL} external>
                 Try it from $1/month
-              </GradientButton>
+              </PrimaryButton>
             </div>
           </div>
         </Reveal>

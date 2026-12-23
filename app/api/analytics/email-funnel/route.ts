@@ -120,7 +120,7 @@ function generateHTMLEmail(
   hiringManagerMetrics: FunnelMetrics,
   ghlData: GHLConversionData | null
 ): string {
-  const LOGO_URL = 'https://images.squarespace-cdn.com/content/v1/68120154725429476150f64b/00d296cd-6741-4c0a-a711-08a3f35db445/REX-Logo-GW-25.png?format=1500w';
+  const LOGO_URL = 'https://www.recxchange.io/brand/logo-petrol.png';
   
   return `
 <!DOCTYPE html>
@@ -129,23 +129,23 @@ function generateHTMLEmail(
   <style>
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
-      background: #0a0a0a;
-      color: #e5e5e5;
+      background: #fbf8f2;
+      color: #0b2b2c;
       padding: 40px 20px;
       margin: 0;
     }
     .container {
       max-width: 900px;
       margin: 0 auto;
-      background: #0a0a0a;
+      background: #fbf8f2;
       border-radius: 20px;
       overflow: hidden;
     }
     .header {
-      background: #000;
+      background: #fbf8f2;
       padding: 40px;
       text-align: center;
-      border-bottom: 1px solid #222;
+      border-bottom: 1px solid #d5dad5;
     }
     .logo {
       max-width: 200px;
@@ -154,27 +154,27 @@ function generateHTMLEmail(
     }
     .header h1 {
       margin: 0;
-      color: #fff;
+      color: #0b2b2c;
       font-size: 32px;
       font-weight: 800;
     }
     .header p {
       margin: 12px 0 0 0;
-      color: #888;
+      color: #4d6263;
       font-size: 16px;
     }
     .content {
       padding: 40px;
     }
     .ghl-section {
-      background: #111;
+      background: #ffffff;
       border-radius: 16px;
       padding: 30px;
       margin-bottom: 40px;
-      border: 2px solid #00ffff;
+      border: 2px solid #0e4a4b;
     }
     .ghl-section h2 {
-      color: #00ffff;
+      color: #0e4a4b;
       font-size: 24px;
       margin: 0 0 20px 0;
       text-align: center;
@@ -186,29 +186,27 @@ function generateHTMLEmail(
       margin-bottom: 30px;
     }
     .ghl-stat {
-      background: #0a0a0a;
-      border: 1px solid #222;
+      background: #fbf8f2;
+      border: 1px solid #d5dad5;
       border-radius: 12px;
       padding: 20px;
       text-align: center;
     }
     .ghl-stat-label {
       font-size: 12px;
-      text-transform: uppercase;
-      letter-spacing: 1.5px;
-      color: #666;
+      color: #4d6263;
       margin-bottom: 10px;
       font-weight: 600;
     }
     .ghl-stat-value {
       font-size: 42px;
       font-weight: 900;
-      color: #00ffff;
+      color: #0e4a4b;
       line-height: 1;
     }
     .ghl-stat-subtext {
       font-size: 13px;
-      color: #666;
+      color: #4d6263;
       margin-top: 8px;
     }
     .tier-grid {
@@ -217,53 +215,45 @@ function generateHTMLEmail(
       gap: 15px;
     }
     .tier-card {
-      background: linear-gradient(135deg, #0a0a0a, #111);
-      border: 2px solid #222;
+      background: #ffffff;
+      border: 2px solid #d5dad5;
       border-radius: 12px;
       padding: 20px;
     }
     .tier-card.has-signups {
-      border-color: #22c55e;
+      border-color: #1f6b45;
     }
     .tier-name {
       font-size: 14px;
-      color: #888;
+      color: #4d6263;
       margin-bottom: 10px;
-      text-transform: uppercase;
-      letter-spacing: 1px;
     }
     .tier-count {
       font-size: 36px;
       font-weight: 900;
-      background: linear-gradient(135deg, #00ffff, #c71df1);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
+      color: #0e4a4b;
     }
     .tier-card.has-signups .tier-count {
-      background: linear-gradient(135deg, #22c55e, #00ffff);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
+      color: #0e4a4b;
     }
     .funnel {
       margin-bottom: 60px;
-      background: #111;
+      background: #ffffff;
       border-radius: 16px;
       padding: 30px;
-      border: 1px solid #222;
+      border: 1px solid #d5dad5;
     }
     .funnel-header {
       margin-bottom: 30px;
       text-align: center;
     }
     .funnel h2 {
-      color: #fff;
+      color: #0b2b2c;
       font-size: 28px;
       margin: 0 0 8px 0;
     }
     .funnel-description {
-      color: #888;
+      color: #4d6263;
       font-size: 15px;
       margin: 0;
     }
@@ -274,36 +264,31 @@ function generateHTMLEmail(
       margin-bottom: 40px;
     }
     .summary-card {
-      background: linear-gradient(135deg, #0a0a0a, #111);
-      border: 2px solid #222;
+      background: #ffffff;
+      border: 2px solid #d5dad5;
       border-radius: 12px;
       padding: 20px;
       text-align: center;
     }
     .summary-label {
       font-size: 12px;
-      text-transform: uppercase;
-      letter-spacing: 1.5px;
-      color: #666;
+      color: #4d6263;
       margin-bottom: 10px;
       font-weight: 600;
     }
     .summary-value {
       font-size: 48px;
       font-weight: 900;
-      background: linear-gradient(135deg, #00ffff, #c71df1);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
+      color: #0e4a4b;
       line-height: 1;
     }
     .summary-subtext {
       font-size: 13px;
-      color: #666;
+      color: #4d6263;
       margin-top: 8px;
     }
     .alert-box {
-      background: linear-gradient(135deg, #ff4444, #ff0066);
+      background: #fbe9e6;
       border-radius: 12px;
       padding: 20px;
       margin-bottom: 30px;
@@ -312,13 +297,13 @@ function generateHTMLEmail(
     .alert-box h3 {
       margin: 0 0 10px 0;
       font-size: 16px;
-      color: #fff;
+      color: #0b2b2c;
       font-weight: 700;
     }
     .alert-box p {
       margin: 0;
       font-size: 14px;
-      color: #fff;
+      color: #0b2b2c;
       opacity: 0.9;
     }
     .stage-visual {
@@ -334,19 +319,19 @@ function generateHTMLEmail(
       flex-shrink: 0;
       width: 40px;
       height: 40px;
-      background: linear-gradient(135deg, #00ffff, #c71df1);
+      background: #ff7a4d;
       border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
-      color: #000;
+      color: #0b2b2c;
       font-weight: 900;
       font-size: 18px;
     }
     .stage-content {
       flex: 1;
-      background: #0a0a0a;
-      border: 1px solid #222;
+      background: #fbf8f2;
+      border: 1px solid #d5dad5;
       border-radius: 12px;
       padding: 20px;
     }
@@ -359,18 +344,15 @@ function generateHTMLEmail(
     .stage-title {
       font-size: 18px;
       font-weight: 700;
-      color: #fff;
+      color: #0b2b2c;
     }
     .stage-count {
       font-size: 32px;
       font-weight: 900;
-      background: linear-gradient(135deg, #00ffff, #c71df1);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
+      color: #0e4a4b;
     }
     .progress-bar-container {
-      background: #1a1a1a;
+      background: #e3e6e1;
       height: 12px;
       border-radius: 6px;
       overflow: hidden;
@@ -378,7 +360,7 @@ function generateHTMLEmail(
     }
     .progress-bar {
       height: 100%;
-      background: linear-gradient(90deg, #00ffff, #c71df1);
+      background: #ff7a4d;
       border-radius: 6px;
       transition: width 0.3s ease;
     }
@@ -386,25 +368,25 @@ function generateHTMLEmail(
       display: flex;
       justify-content: space-between;
       font-size: 13px;
-      color: #888;
+      color: #4d6263;
       margin-bottom: 12px;
     }
     .drop-off-warning {
-      background: rgba(255, 68, 68, 0.1);
-      border: 1px solid rgba(255, 68, 68, 0.3);
+      background: #fbe9e6;
+      border: 1px solid #e5b8b3;
       border-radius: 8px;
       padding: 10px 15px;
       margin-top: 10px;
     }
     .drop-off-text {
-      color: #ff4444;
+      color: #b3261e;
       font-weight: 700;
       font-size: 14px;
     }
     .success-badge {
-      background: rgba(34, 197, 94, 0.1);
-      border: 1px solid rgba(34, 197, 94, 0.3);
-      color: #22c55e;
+      background: #e2f0e7;
+      border: 1px solid #a9cdb8;
+      color: #1f6b45;
       padding: 4px 12px;
       border-radius: 20px;
       font-size: 12px;
@@ -413,9 +395,9 @@ function generateHTMLEmail(
     .footer {
       text-align: center;
       padding: 40px;
-      color: #666;
+      color: #4d6263;
       font-size: 12px;
-      border-top: 1px solid #222;
+      border-top: 1px solid #d5dad5;
     }
   </style>
 </head>

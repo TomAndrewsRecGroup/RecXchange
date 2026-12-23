@@ -42,20 +42,21 @@ const legal = [
 
 export default function Footer() {
   return (
-    <footer className="relative z-10 border-t border-[var(--rx-line)] bg-[rgba(6,3,18,0.85)]">
+    <footer className="rx2-band relative z-10">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 py-14">
         <div className="grid grid-cols-2 gap-10 md:grid-cols-5">
           <div className="col-span-2">
             <Link href="/" className="inline-block" aria-label="RecXchange home">
               <Image
-                src="https://haaqtnq6favvrbuh.public.blob.vercel-storage.com/REX-Main-Logo-25.png"
+                src="/brand/logo-silver.png"
                 alt="RecXchange"
-                width={150}
-                height={40}
-                className="w-[140px] h-auto"
+                width={600}
+                height={244}
+                sizes="160px"
+                className="w-[160px] h-auto"
               />
             </Link>
-            <p className="mt-3 max-w-xs text-sm leading-relaxed text-[var(--rx-muted)]">
+            <p className="mt-3 max-w-xs text-sm leading-relaxed text-rx-soft">
               The split-fee recruitment marketplace where 15,000+ recruiters
               partner on placements and get paid automatically.
             </p>
@@ -63,7 +64,7 @@ export default function Footer() {
 
           {columns.map((col) => (
             <nav key={col.heading} aria-label={col.heading}>
-              <h3 className="text-xs font-bold uppercase tracking-[0.18em] text-[var(--rx-faint)]">
+              <h3 className="text-base font-bold text-rx-ink">
                 {col.heading}
               </h3>
               <ul className="mt-4 space-y-2.5">
@@ -72,7 +73,7 @@ export default function Footer() {
                     <li key={link.href}>
                       <a
                         href={link.href}
-                        className="text-sm text-[var(--rx-muted)] hover:text-white transition-colors"
+                        className="text-sm text-rx-soft underline-offset-4 hover:underline"
                       >
                         {link.label}
                       </a>
@@ -81,7 +82,7 @@ export default function Footer() {
                     <li key={link.href}>
                       <Link
                         href={link.href}
-                        className="text-sm text-[var(--rx-muted)] hover:text-white transition-colors"
+                        className="text-sm text-rx-soft underline-offset-4 hover:underline"
                       >
                         {link.label}
                       </Link>
@@ -93,8 +94,8 @@ export default function Footer() {
           ))}
         </div>
 
-        <div className="mt-12 flex flex-col gap-4 border-t border-[var(--rx-line)] pt-6 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-xs text-[var(--rx-faint)]">
+        <div className="mt-12 flex flex-col gap-4 border-t border-rx-hairline pt-6 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-sm text-rx-soft">
             © {new Date().getFullYear()} RecXchange Portal LLC t/a RecXchange.
             All rights reserved.
           </p>
@@ -103,7 +104,7 @@ export default function Footer() {
               <li key={link.href}>
                 <Link
                   href={link.href}
-                  className="text-xs text-[var(--rx-faint)] hover:text-white transition-colors"
+                  className="text-sm text-rx-soft underline-offset-4 hover:underline"
                 >
                   {link.label}
                 </Link>

@@ -25,12 +25,6 @@ export function SiteChrome({ children }: { children: ReactNode }) {
   return GATE_ON && isLegal(pathname) ? null : <>{children}</>;
 }
 
-/** The old moving background: only for pages not yet in the 2.0 look. */
-export function LegacyBackdrop({ children }: { children: ReactNode }) {
-  const pathname = usePathname();
-  return GATE_ON || isLegal(pathname) ? null : <>{children}</>;
-}
-
 /** Anything that should not appear behind the popup, such as the cookie banner. */
 export function HiddenWhileGated({ children }: { children: ReactNode }) {
   const pathname = usePathname();
@@ -46,14 +40,6 @@ export default function SiteGate({ children }: { children: ReactNode }) {
     <>
       {/* inert: no clicks, focus or screen-reader access under the popup */}
       <div inert={gated}>{children}</div>
-      {/* The page body is still dark for unconverted pages */}
-      {GATE_ON && (
-        <style>
-          {
-            'html{scrollbar-color:var(--rx-control) var(--rx-ground)}body{background:var(--rx-ground)!important}'
-          }
-        </style>
-      )}
       {GATE_ON && legal && (
         <a
           href="/"

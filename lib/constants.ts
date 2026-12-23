@@ -88,16 +88,16 @@ export const API = {
  * Brand assets and styling
  */
 export const BRANDING = {
-  LOGO_URL: 'https://haaqtnq6favvrbuh.public.blob.vercel-storage.com/REX-Main-Logo-25.png',
+  LOGO_URL: 'https://www.recxchange.io/brand/logo-petrol.png',
   ICON_URL: 'https://haaqtnq6favvrbuh.public.blob.vercel-storage.com/REX-Icon-GW-Small-25.png',
   
   COLORS: {
-    PRIMARY: '#00ffff', // Cyan
-    SECONDARY: '#c71df1', // Fuchsia
-    BACKGROUND: '#050508',
-    SUCCESS: '#22c55e',
-    ERROR: '#ff4444',
-    WARNING: '#fbbf24',
+    PRIMARY: '#0e4a4b', // Petrol
+    SECONDARY: '#ff7a4d', // Coral - never text on a light background
+    BACKGROUND: '#fbf8f2',
+    SUCCESS: '#1f6b45',
+    ERROR: '#b3261e',
+    WARNING: '#8a5a00',
   },
 } as const;
 

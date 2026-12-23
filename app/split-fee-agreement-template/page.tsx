@@ -5,8 +5,8 @@ import Reveal from '@/components/redesign/Reveal';
 import DownloadTextButton from '@/components/redesign/DownloadTextButton';
 import {
   SectionHeading,
-  GradientButton,
-  GhostButton,
+  PrimaryButton,
+  QuietButton,
 } from '@/components/redesign/ui';
 import { APP_REGISTER_URL } from '@/lib/redesign/site';
 
@@ -126,7 +126,7 @@ export default function AgreementTemplatePage() {
             title={
               <>
                 The split-fee agreement,{' '}
-                <span className="grad-text">ready to use</span>
+                <span className="text-rx-petrol">ready to use</span>
               </>
             }
             sub="Everything a split-fee agreement needs, in plain English: the split, ownership, payment, rebates, and disputes. Download it free, no email required."
@@ -139,9 +139,9 @@ export default function AgreementTemplatePage() {
               filename="recxchange-split-fee-agreement-template.txt"
               label="Download the template"
             />
-            <GhostButton href="/blog/split-fee-agreement-guide">
+            <QuietButton href="/blog/split-fee-agreement-guide">
               Read the full guide
-            </GhostButton>
+            </QuietButton>
           </div>
         </Reveal>
       </section>
@@ -157,9 +157,9 @@ export default function AgreementTemplatePage() {
         <div className="mt-10 space-y-4">
           {sections.map((s, i) => (
             <Reveal key={s.heading} delay={(i % 4) * 70}>
-              <div className="glass rounded-2xl p-6">
-                <h3 className="text-base font-bold text-white">{s.heading}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-[var(--rx-muted)]">
+              <div className="border border-rx-hairline bg-rx-surface rounded-xl p-6">
+                <h3 className="text-base font-bold text-rx-ink">{s.heading}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-rx-soft">
                   {s.body}
                 </p>
               </div>
@@ -167,7 +167,7 @@ export default function AgreementTemplatePage() {
           ))}
         </div>
         <Reveal delay={200}>
-          <p className="mt-6 text-center text-xs text-[var(--rx-faint)]">
+          <p className="mt-6 text-center text-xs text-rx-soft">
             This template is general information, not legal advice. Have a
             qualified adviser review it for your jurisdiction.
           </p>
@@ -177,20 +177,20 @@ export default function AgreementTemplatePage() {
       {/* The automation pitch */}
       <section className="mx-auto max-w-4xl px-4 sm:px-6 pb-16">
         <Reveal dir="scale">
-          <div className="grad-border-hot rounded-3xl p-8 sm:p-10 text-center">
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-white [text-wrap:balance]">
+          <div className="rx2-band rounded-xl p-8 sm:p-10 text-center">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-rx-ink [text-wrap:balance]">
               Or never write one again
             </h2>
-            <p className="mx-auto mt-4 max-w-2xl text-[15px] leading-relaxed text-[var(--rx-muted)]">
+            <p className="mx-auto mt-4 max-w-2xl text-[15px] leading-relaxed text-rx-soft">
               On RecXchange, this entire agreement is generated, agreed, and
               recorded automatically before any candidate details are
               exchanged, with every submission timestamped. The template above
               is what the platform does for you on every single partnership.
             </p>
             <div className="mt-7">
-              <GradientButton href={APP_REGISTER_URL} external>
+              <PrimaryButton href={APP_REGISTER_URL} external>
                 Automate it from $1/month
-              </GradientButton>
+              </PrimaryButton>
             </div>
           </div>
         </Reveal>
@@ -204,17 +204,17 @@ export default function AgreementTemplatePage() {
         <div className="mt-10 space-y-3">
           {faqs.map((item, i) => (
             <Reveal key={item.q} delay={i * 80}>
-              <details className="group glass rounded-xl px-6 py-4">
-                <summary className="cursor-pointer list-none text-[15px] font-semibold text-white flex items-center justify-between gap-4">
+              <details className="group border border-rx-hairline bg-rx-surface rounded-xl px-6 py-4">
+                <summary className="cursor-pointer list-none text-[15px] font-semibold text-rx-ink flex items-center justify-between gap-4">
                   {item.q}
                   <span
-                    className="grad-text text-xl leading-none transition-transform group-open:rotate-45"
+                    className="text-rx-petrol text-xl leading-none transition-transform group-open:rotate-45"
                     aria-hidden="true"
                   >
                     +
                   </span>
                 </summary>
-                <p className="mt-3 text-sm leading-relaxed text-[var(--rx-muted)]">
+                <p className="mt-3 text-sm leading-relaxed text-rx-soft">
                   {item.a}
                 </p>
               </details>
@@ -222,11 +222,11 @@ export default function AgreementTemplatePage() {
           ))}
         </div>
         <Reveal delay={260}>
-          <p className="mt-8 text-center text-sm text-[var(--rx-muted)]">
+          <p className="mt-8 text-center text-sm text-rx-soft">
             New to the terminology?{' '}
             <Link
               href="/glossary"
-              className="font-semibold grad-text hover:underline"
+              className="font-semibold text-rx-petrol hover:underline"
             >
               Check the split-fee glossary
             </Link>

@@ -2,7 +2,7 @@ import { safeJsonLd } from '@/lib/seo/jsonld';
 import type { Metadata } from 'next';
 import Reveal from '@/components/redesign/Reveal';
 import RolesExplorer from '@/components/redesign/RolesExplorer';
-import { SectionHeading, Stat, GradientButton } from '@/components/redesign/ui';
+import { SectionHeading, Stat, PrimaryButton } from '@/components/redesign/ui';
 import { getRoles } from '@/lib/roles/fetch';
 import { APP_REGISTER_URL, STATS } from '@/lib/redesign/site';
 
@@ -46,7 +46,7 @@ export default async function RolesPage() {
             eyebrow="Live marketplace"
             title={
               <>
-                {total} roles, <span className="grad-text">real fees</span>
+                {total} roles, <span className="text-rx-petrol">real fees</span>
               </>
             }
             sub="Every role below has an agreed fee and a fixed split. Find one that matches a candidate you already know, and the placement is yours to share."
@@ -69,17 +69,17 @@ export default async function RolesPage() {
 
       <section className="mx-auto max-w-6xl px-4 sm:px-6 pb-24 text-center">
         <Reveal>
-          <h2 className="mx-auto max-w-2xl text-2xl sm:text-3xl font-extrabold text-white [text-wrap:balance]">
+          <h2 className="mx-auto max-w-2xl text-2xl sm:text-3xl font-extrabold text-rx-ink [text-wrap:balance]">
             Got a candidate for one of these?
           </h2>
-          <p className="mx-auto mt-3 max-w-xl text-sm sm:text-base text-[var(--rx-muted)]">
+          <p className="mx-auto mt-3 max-w-xl text-sm sm:text-base text-rx-soft">
             Join the network to submit candidates, lock in your split, and get
             paid when they place.
           </p>
           <div className="mt-7">
-            <GradientButton href={APP_REGISTER_URL} external size="lg">
+            <PrimaryButton href={APP_REGISTER_URL} external size="lg">
               Join and submit a candidate
-            </GradientButton>
+            </PrimaryButton>
           </div>
         </Reveal>
       </section>

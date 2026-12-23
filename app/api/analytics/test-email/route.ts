@@ -95,33 +95,33 @@ export async function GET(request: NextRequest) {
 <html>
 <head>
   <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif; background: #0a0a0a; color: #e5e5e5; padding: 40px 20px; margin: 0; }
-    .container { max-width: 900px; margin: 0 auto; background: #0a0a0a; border-radius: 20px; overflow: hidden; }
-    .header { background: #000; padding: 40px; text-align: center; border-bottom: 1px solid #222; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif; background: #fbf8f2; color: #0b2b2c; padding: 40px 20px; margin: 0; }
+    .container { max-width: 900px; margin: 0 auto; background: #fbf8f2; border-radius: 20px; overflow: hidden; }
+    .header { background: #fbf8f2; padding: 40px; text-align: center; border-bottom: 1px solid #d5dad5; }
     .logo { max-width: 200px; height: auto; margin-bottom: 20px; }
-    .header h1 { margin: 0; color: #fff; font-size: 32px; font-weight: 800; }
-    .header p { margin: 12px 0 0 0; color: #888; font-size: 16px; }
-    .test-badge { background: linear-gradient(135deg, #ff4444, #ff0066); color: white; padding: 6px 16px; border-radius: 20px; font-size: 11px; font-weight: 700; margin-top: 15px; display: inline-block; text-transform: uppercase; letter-spacing: 1px; }
+    .header h1 { margin: 0; color: #0b2b2c; font-size: 32px; font-weight: 800; }
+    .header p { margin: 12px 0 0 0; color: #4d6263; font-size: 16px; }
+    .test-badge { background: #fbe9e6; color: #0b2b2c; padding: 6px 16px; border-radius: 20px; font-size: 11px; font-weight: 700; margin-top: 15px; display: inline-block; }
     .content { padding: 40px; }
-    .ghl-section { background: #111; border-radius: 16px; padding: 30px; margin-bottom: 40px; border: 2px solid #00ffff; }
-    .ghl-section h2 { color: #00ffff; font-size: 24px; margin: 0 0 20px 0; text-align: center; }
+    .ghl-section { background: #ffffff; border-radius: 16px; padding: 30px; margin-bottom: 40px; border: 2px solid #0e4a4b; }
+    .ghl-section h2 { color: #0e4a4b; font-size: 24px; margin: 0 0 20px 0; text-align: center; }
     .ghl-summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 30px; }
-    .ghl-stat { background: #0a0a0a; border: 1px solid #222; border-radius: 12px; padding: 20px; text-align: center; }
-    .ghl-stat-label { font-size: 12px; text-transform: uppercase; letter-spacing: 1.5px; color: #666; margin-bottom: 10px; font-weight: 600; }
-    .ghl-stat-value { font-size: 42px; font-weight: 900; color: #00ffff; line-height: 1; }
-    .ghl-stat-subtext { font-size: 13px; color: #666; margin-top: 8px; }
+    .ghl-stat { background: #fbf8f2; border: 1px solid #d5dad5; border-radius: 12px; padding: 20px; text-align: center; }
+    .ghl-stat-label { font-size: 12px; color: #4d6263; margin-bottom: 10px; font-weight: 600; }
+    .ghl-stat-value { font-size: 42px; font-weight: 900; color: #0e4a4b; line-height: 1; }
+    .ghl-stat-subtext { font-size: 13px; color: #4d6263; margin-top: 8px; }
     .tier-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; }
-    .tier-card { background: linear-gradient(135deg, #0a0a0a, #111); border: 2px solid #222; border-radius: 12px; padding: 20px; }
-    .tier-card.has-signups { border-color: #22c55e; }
-    .tier-name { font-size: 14px; color: #888; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 1px; }
-    .tier-count { font-size: 36px; font-weight: 900; background: linear-gradient(135deg, #00ffff, #c71df1); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
-    .tier-card.has-signups .tier-count { background: linear-gradient(135deg, #22c55e, #00ffff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .tier-card { background: #ffffff; border: 2px solid #d5dad5; border-radius: 12px; padding: 20px; }
+    .tier-card.has-signups { border-color: #1f6b45; }
+    .tier-name { font-size: 14px; color: #4d6263; margin-bottom: 10px; }
+    .tier-count { font-size: 36px; font-weight: 900; color: #0e4a4b; }
+    .tier-card.has-signups .tier-count { color: #0e4a4b; }
   </style>
 </head>
 <body>
   <div class="container">
     <div class="header">
-      <img src="https://images.squarespace-cdn.com/content/v1/68120154725429476150f64b/00d296cd-6741-4c0a-a711-08a3f35db445/REX-Logo-GW-25.png?format=1500w" alt="RecXchange Logo" class="logo" />
+      <img src="https://www.recxchange.io/brand/logo-petrol.png" alt="RecXchange Logo" class="logo" />
       <h1>Weekly Funnel Report</h1>
       <p>${ghlData.period.start.toLocaleDateString('en-GB')} - ${ghlData.period.end.toLocaleDateString('en-GB')}</p>
       <span class="test-badge">Test Email - Sample Data</span>
@@ -138,9 +138,9 @@ export async function GET(request: NextRequest) {
           ${ghlData.tieredSignups.map(tier => `<div class="tier-card ${tier.count > 0 ? 'has-signups' : ''}"><div class="tier-name">${tier.tier}</div><div class="tier-count">${tier.count}</div></div>`).join('')}
         </div>
       </div>
-      <p style="color: #888; text-align: center; margin: 40px 0;">Note: Full funnels would appear below in production email</p>
+      <p style="color: #4d6263; text-align: center; margin: 40px 0;">Note: Full funnels would appear below in production email</p>
     </div>
-    <div class="footer" style="text-align: center; padding: 40px; color: #666; font-size: 12px; border-top: 1px solid #222;">
+    <div class="footer" style="text-align: center; padding: 40px; color: #4d6263; font-size: 12px; border-top: 1px solid #d5dad5;">
       <p><strong>RecXchange Analytics</strong> • Automated Weekly Report</p>
       <p>Generated on ${new Date().toLocaleString('en-GB')}</p>
     </div>

@@ -1,26 +1,18 @@
 import { safeJsonLd } from '@/lib/seo/jsonld';
 import "@/app/globals.css";
-import { Inter, Schibsted_Grotesk } from "next/font/google";
+import { Schibsted_Grotesk } from "next/font/google";
 import React from "react";
 import Header from "@/components/redesign/Header";
 import Footer from "@/components/redesign/Footer";
 import HiringManagerCard from "@/components/redesign/HiringManagerCard";
-import NetworkBackground from "@/components/redesign/NetworkBackground";
 import CookieBanner from "@/components/CookieBanner";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
-import SiteGate, { HiddenWhileGated, LegacyBackdrop, SiteChrome } from "@/components/coming-soon/SiteGate";
+import SiteGate, { HiddenWhileGated, SiteChrome } from "@/components/coming-soon/SiteGate";
 import SkipToContent from "@/components/SkipToContent";
 import { Analytics } from "@vercel/analytics/next";
 import { WebVitals } from "@/app/components/WebVitals";
 import SpeakableSchema from "@/app/components/SpeakableSchema";
 import type { Metadata, Viewport } from "next";
-
-const inter = Inter({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700", "800", "900"],
-  variable: '--font-inter',
-  display: 'swap',
-});
 
 const schibsted = Schibsted_Grotesk({
   subsets: ["latin"],
@@ -452,7 +444,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
   };
 
   return (
-    <html lang="en" className="dark">
+    <html lang="en">
       <head>
         <SpeakableSchema />
         <script
@@ -465,14 +457,10 @@ export default function RootLayout({ children }: RootLayoutProps) {
         />
       </head>
       <body
-        className={`${inter.variable} ${schibsted.variable} font-sans bg-[#060312] min-h-screen antialiased overflow-x-hidden`}
+        className={`${schibsted.variable} rx2 min-h-screen antialiased overflow-x-hidden`}
       >
         <ErrorBoundary>
           <WebVitals />
-
-          <LegacyBackdrop>
-            <NetworkBackground />
-          </LegacyBackdrop>
 
           <SiteGate>
             <SkipToContent />

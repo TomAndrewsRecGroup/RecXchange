@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     url: "https://recxchange.io/blog",
     type: "website",
     images: [{
-      url: "https://haaqtnq6favvrbuh.public.blob.vercel-storage.com/REX-Icon-GW-Small-25.png",
+      url: "https://recxchange.io/opengraph-image",
       width: 1200,
       height: 630,
       alt: "RecXchange Blog, Recruitment Insights & News"
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Recruitment Blog | RecXchange",
     description: "Split fee tips, industry insights, and platform news from the RecXchange team.",
-    images: ["https://haaqtnq6favvrbuh.public.blob.vercel-storage.com/REX-Icon-GW-Small-25.png"],
+    images: ["https://recxchange.io/opengraph-image"],
     creator: "@RecXchange"
   }
 };

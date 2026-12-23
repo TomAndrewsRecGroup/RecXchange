@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 import Reveal from '@/components/redesign/Reveal';
 import EarningsCalculator from '@/components/redesign/EarningsCalculator';
 import {
-  GradientButton,
+  PrimaryButton,
   SectionHeading,
 } from '@/components/redesign/ui';
 import { APP_REGISTER_URL, STATS } from '@/lib/redesign/site';
@@ -102,7 +102,7 @@ export default function PricingPage() {
             title={
               <>
                 One placement pays for{' '}
-                <span className="grad-text">years of membership</span>
+                <span className="text-rx-petrol">years of membership</span>
               </>
             }
             sub={`The average recruiter cut on RecXchange is ${STATS.avgPlacement} per placement. Plans start at $1/month.`}
@@ -116,36 +116,36 @@ export default function PricingPage() {
           {plans.map((plan, i) => (
             <Reveal key={plan.name} delay={i * 110} className="h-full">
               <div
-                className={`h-full rounded-2xl p-7 flex flex-col ${
-                  plan.featured ? 'grad-border-hot' : 'glass'
+                className={`h-full rounded-xl p-7 flex flex-col ${
+                  plan.featured ? 'rx2-band' : 'border border-rx-hairline bg-rx-surface'
                 }`}
               >
                 {plan.featured && (
-                  <p className="mb-3 self-start rounded-full bg-white/[0.08] px-3 py-1 text-[11px] font-bold uppercase tracking-[0.16em] grad-text-hot">
+                  <p className="mb-3 self-start rounded-full bg-rx-mint px-3 py-1 text-[13px] font-bold text-rx-petrol">
                     Most popular
                   </p>
                 )}
-                <h2 className="text-lg font-extrabold text-white">
+                <h2 className="text-lg font-extrabold text-rx-ink">
                   {plan.name}
                 </h2>
                 <p className="mt-3">
-                  <span className="text-4xl font-black text-white tabular-nums">
+                  <span className="text-4xl font-extrabold text-rx-ink">
                     {plan.price}
                   </span>
-                  <span className="text-sm text-[var(--rx-faint)]">
+                  <span className="text-sm text-rx-soft">
                     {plan.period}
                   </span>
                 </p>
-                <p className="mt-2 text-sm text-[var(--rx-muted)]">
+                <p className="mt-2 text-sm text-rx-soft">
                   {plan.tagline}
                 </p>
                 <ul className="mt-6 space-y-2.5 flex-grow">
                   {plan.features.map((f) => (
                     <li
                       key={f}
-                      className="flex items-start gap-2.5 text-sm text-[var(--rx-text)]"
+                      className="flex items-start gap-2.5 text-sm text-rx-ink"
                     >
-                      <span className="grad-text font-bold" aria-hidden="true">
+                      <span className="text-rx-petrol font-bold" aria-hidden="true">
                         ✓
                       </span>
                       {f}
@@ -153,13 +153,13 @@ export default function PricingPage() {
                   ))}
                 </ul>
                 <div className="mt-7">
-                  <GradientButton
+                  <PrimaryButton
                     href={APP_REGISTER_URL}
                     external
                     className="w-full"
                   >
                     {plan.cta}
-                  </GradientButton>
+                  </PrimaryButton>
                 </div>
               </div>
             </Reveal>
@@ -191,17 +191,17 @@ export default function PricingPage() {
         <div className="mt-10 space-y-3">
           {faqs.map((item, i) => (
             <Reveal key={item.q} delay={i * 80}>
-              <details className="group glass rounded-xl px-6 py-4">
-                <summary className="cursor-pointer list-none text-[15px] font-semibold text-white flex items-center justify-between gap-4">
+              <details className="group border border-rx-hairline bg-rx-surface rounded-xl px-6 py-4">
+                <summary className="cursor-pointer list-none text-[15px] font-semibold text-rx-ink flex items-center justify-between gap-4">
                   {item.q}
                   <span
-                    className="grad-text text-xl leading-none transition-transform group-open:rotate-45"
+                    className="text-rx-petrol text-xl leading-none transition-transform group-open:rotate-45"
                     aria-hidden="true"
                   >
                     +
                   </span>
                 </summary>
-                <p className="mt-3 text-sm leading-relaxed text-[var(--rx-muted)]">
+                <p className="mt-3 text-sm leading-relaxed text-rx-soft">
                   {item.a}
                 </p>
               </details>
