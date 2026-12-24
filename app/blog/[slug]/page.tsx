@@ -110,31 +110,31 @@ export default function BlogPostPage() {
 
   if (loading) {
     return (
-      <main className="min-h-screen py-20 px-6">
+      <div className="min-h-screen py-20 px-6">
         <div className="max-w-[1200px] mx-auto text-center py-20">
-          <div className="inline-block w-8 h-8 border-4 border-cyan-400/20 border-t-cyan-400 rounded-full animate-spin"></div>
-          <p className="text-gray-400 mt-4">Loading post...</p>
+          <div className="inline-block w-8 h-8 border-4 border-rx-hairline border-t-rx-petrol rounded-full animate-spin"></div>
+          <p className="text-rx-soft mt-4">Loading post...</p>
         </div>
-      </main>
+      </div>
     );
   }
 
   if (!post) {
     return (
-      <main className="min-h-screen py-20 px-6">
+      <div className="min-h-screen py-20 px-6">
         <div className="max-w-[1200px] mx-auto">
-          <div className="glass-card p-12 rounded-3xl border-cyan-400/10 text-center">
-            <h1 className="text-3xl font-bold text-white mb-4">Post Not Found</h1>
-            <p className="text-gray-400 mb-8">The blog post you're looking for doesn't exist.</p>
+          <div className="border border-rx-hairline bg-rx-surface p-12 rounded-xl text-center">
+            <h1 className="text-3xl font-bold text-rx-ink mb-4">Post Not Found</h1>
+            <p className="text-rx-soft mb-8">The blog post you're looking for doesn't exist.</p>
             <Link
               href="/blog"
-              className="inline-block px-8 py-4 rounded-xl bg-cyan-400/10 border border-cyan-400/20 text-cyan-400 hover:bg-cyan-400/20 transition-all font-bold"
+              className="rx2-btn"
             >
               ← Back to Blog
             </Link>
           </div>
         </div>
-      </main>
+      </div>
     );
   }
 
@@ -145,7 +145,7 @@ export default function BlogPostPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(getArticleSchema(post)) }}
       />
       
-      <main className="min-h-screen py-20 px-6">
+      <div className="min-h-screen py-20 px-6">
         <article className="max-w-[1200px] mx-auto">
           {/* Back Button */}
           <motion.div
@@ -155,7 +155,7 @@ export default function BlogPostPage() {
           >
             <Link
               href="/blog"
-              className="inline-flex items-center gap-2 text-cyan-400 hover:text-cyan-300 transition-colors text-sm font-bold"
+              className="inline-flex items-center gap-2 text-rx-petrol hover:underline transition-colors text-sm font-bold"
             >
               ← Back to Blog
             </Link>
@@ -167,16 +167,16 @@ export default function BlogPostPage() {
             animate={{ opacity: 1, y: 0 }}
             className="mb-12"
           >
-            <div className="inline-block px-4 py-2 rounded-full bg-cyan-400/10 border border-cyan-400/20 text-cyan-400 text-xs font-bold uppercase tracking-widest mb-6">
+            <div className="inline-block px-4 py-2 rounded-full bg-rx-mint border border-rx-hairline text-rx-petrol text-xs font-bold mb-6">
               {post.category}
             </div>
             
-            <h1 className="text-4xl md:text-5xl font-bold text-white mb-6 leading-tight">
+            <h1 className="text-4xl md:text-5xl font-bold text-rx-ink mb-6 leading-tight">
               {post.title}
             </h1>
             
-            <div className="flex items-center gap-4 text-sm text-gray-400">
-              <span className="font-bold text-cyan-400">{post.author}</span>
+            <div className="flex items-center gap-4 text-sm text-rx-soft">
+              <span className="font-bold text-rx-petrol">{post.author}</span>
               <span>•</span>
               <time dateTime={post.publishedAt}>{formatDate(post.publishedAt)}</time>
             </div>
@@ -187,7 +187,7 @@ export default function BlogPostPage() {
             <motion.div
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
-              className="mb-12 rounded-2xl overflow-hidden"
+              className="mb-12 rounded-xl overflow-hidden"
             >
               <Image
                 src={post.imageUrl}
@@ -205,31 +205,21 @@ export default function BlogPostPage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2 }}
-            className="glass-card p-10 rounded-3xl border-cyan-400/10 mb-12"
+            className="border border-rx-hairline bg-rx-surface p-10 rounded-xl mb-12"
           >
             <div 
-              className="prose prose-invert prose-cyan max-w-none
-                prose-headings:text-white prose-headings:font-bold
-                prose-h2:text-2xl prose-h2:mt-8 prose-h2:mb-4
-                prose-h3:text-xl prose-h3:mt-6 prose-h3:mb-3
-                prose-p:text-gray-400 prose-p:leading-relaxed prose-p:mb-4
-                prose-a:text-cyan-400 prose-a:no-underline hover:prose-a:text-cyan-300
-                prose-strong:text-white prose-strong:font-bold
-                prose-ul:text-gray-400 prose-ul:my-4
-                prose-ol:text-gray-400 prose-ol:my-4
-                prose-li:mb-2
-                prose-blockquote:border-l-4 prose-blockquote:border-cyan-400/40 prose-blockquote:pl-4 prose-blockquote:italic prose-blockquote:text-gray-300"
+              className="max-w-[70ch] text-lg leading-relaxed text-rx-ink [&_h2]:mb-4 [&_h2]:mt-8 [&_h2]:text-2xl [&_h2]:font-bold [&_h3]:mb-3 [&_h3]:mt-6 [&_h3]:text-xl [&_h3]:font-bold [&_p]:mb-4 [&_a]:text-rx-petrol [&_a]:underline [&_ul]:my-4 [&_ul]:list-disc [&_ul]:pl-6 [&_ol]:my-4 [&_ol]:list-decimal [&_ol]:pl-6 [&_li]:mb-2 [&_blockquote]:border-l-4 [&_blockquote]:border-rx-coral [&_blockquote]:pl-4"
               dangerouslySetInnerHTML={{ __html: post.content }}
             />
 
             {/* Tags */}
             {post.tags.length > 0 && (
-              <div className="mt-8 pt-8 border-t border-white/5">
+              <div className="mt-8 pt-8 border-t border-rx-hairline">
                 <div className="flex flex-wrap gap-2">
                   {post.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="px-3 py-1 rounded-full bg-white/5 text-gray-400 text-xs"
+                      className="px-3 py-1 rounded-full bg-rx-mint text-rx-soft text-xs"
                     >
                       #{tag}
                     </span>
@@ -244,22 +234,22 @@ export default function BlogPostPage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.3 }}
-            className="glass-card p-10 rounded-3xl border-cyan-400/10 text-center mb-12"
+            className="border border-rx-hairline bg-rx-surface p-10 rounded-xl text-center mb-12"
           >
-            <h2 className="text-2xl font-bold text-white mb-4">Ready to Start Earning?</h2>
-            <p className="text-gray-400 mb-6 max-w-3xl mx-auto">
+            <h2 className="text-2xl font-bold text-rx-ink mb-4">Ready to Start Earning?</h2>
+            <p className="text-rx-soft mb-6 max-w-3xl mx-auto">
               Join 15,000+ recruiters partnering on placements. Split fees up to 70% with zero platform fees.
             </p>
             <div className="flex gap-4 justify-center flex-wrap">
               <Link
                 href="/pricing"
-                className="px-8 py-4 rounded-xl bg-gradient-to-r from-cyan-500 to-fuchsia-500 text-white font-bold hover:shadow-[0_0_20px_rgba(0,255,255,0.3)] transition-all"
+                className="rx2-btn"
               >
                 View Pricing
               </Link>
               <Link
                 href="/faq"
-                className="px-8 py-4 rounded-xl bg-white/10 text-white hover:bg-cyan-400/10 hover:border-cyan-400/30 border border-white/10 font-bold transition-all"
+                className="rx2-btn rx2-btn-quiet"
               >
                 Learn More
               </Link>
@@ -274,8 +264,8 @@ export default function BlogPostPage() {
               transition={{ delay: 0.4 }}
               className="mb-12"
             >
-              <h2 className="text-2xl font-bold text-white mb-8 flex items-center gap-3">
-                <span className="w-2 h-2 rounded-full bg-cyan-400" />
+              <h2 className="text-2xl font-bold text-rx-ink mb-8 flex items-center gap-3">
+                <span className="w-2 h-2 rounded-full bg-rx-coral" />
                 Related Posts
               </h2>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -283,15 +273,15 @@ export default function BlogPostPage() {
                   <Link
                     key={relatedPost.id}
                     href={`/blog/${relatedPost.slug}`}
-                    className="glass-card p-6 rounded-2xl border-cyan-400/10 hover:border-cyan-400/20 transition-all group"
+                    className="border border-rx-hairline bg-rx-surface p-6 rounded-xl hover:border-rx-petrol transition-all group"
                   >
-                    <div className="inline-block px-3 py-1 rounded-full bg-cyan-400/10 border border-cyan-400/20 text-cyan-400 text-[9px] font-bold uppercase tracking-widest mb-3">
+                    <div className="inline-block px-3 py-1 rounded-full bg-rx-mint border border-rx-hairline text-rx-petrol text-[13px] font-bold mb-3">
                       {relatedPost.category}
                     </div>
-                    <h3 className="text-lg font-bold text-white mb-2 group-hover:text-cyan-400 transition-colors">
+                    <h3 className="text-lg font-bold text-rx-ink mb-2 group-hover:text-rx-petrol transition-colors">
                       {relatedPost.title}
                     </h3>
-                    <p className="text-gray-400 text-sm line-clamp-2">
+                    <p className="text-rx-soft text-sm line-clamp-2">
                       {relatedPost.excerpt}
                     </p>
                   </Link>
@@ -300,7 +290,7 @@ export default function BlogPostPage() {
             </motion.section>
           )}
         </article>
-      </main>
+      </div>
     </>
   );
 }

@@ -18,7 +18,7 @@ export default function LastUpdated({ date, className = '' }: LastUpdatedProps) 
   });
 
   return (
-    <div className={`text-xs text-gray-500 ${className}`}>
+    <div className={`text-xs text-rx-soft ${className}`}>
       <time dateTime={date}>
         Last updated: {formattedDate}
       </time>

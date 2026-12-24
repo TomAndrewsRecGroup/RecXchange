@@ -2,7 +2,7 @@ import { safeJsonLd } from '@/lib/seo/jsonld';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import Reveal from '@/components/redesign/Reveal';
-import { SectionHeading, GradientButton } from '@/components/redesign/ui';
+import { SectionHeading, PrimaryButton } from '@/components/redesign/ui';
 import { APP_REGISTER_URL } from '@/lib/redesign/site';
 
 export const metadata: Metadata = {
@@ -137,7 +137,7 @@ export default function GlossaryPage() {
             title={
               <>
                 Split-fee recruitment,{' '}
-                <span className="grad-text">term by term</span>
+                <span className="text-rx-petrol">term by term</span>
               </>
             }
             sub="Plain-English definitions of every term you'll meet in recruiter collaboration. No jargon left unexplained."
@@ -150,13 +150,13 @@ export default function GlossaryPage() {
         <Reveal>
           <nav
             aria-label="Glossary terms"
-            className="glass rounded-2xl p-5 flex flex-wrap gap-2 justify-center"
+            className="border border-rx-hairline bg-rx-surface rounded-xl p-5 flex flex-wrap gap-2 justify-center"
           >
             {terms.map((t) => (
               <a
                 key={t.slug}
                 href={`#${t.slug}`}
-                className="rounded-full border border-[var(--rx-line)] px-3 py-1 text-xs font-semibold text-[var(--rx-muted)] hover:text-white hover:border-[var(--rx-violet)] transition-colors"
+                className="rounded-full border border-rx-hairline px-3 py-1 text-xs font-semibold text-rx-soft hover:text-rx-petrol hover:border-rx-petrol transition-colors"
               >
                 {t.name}
               </a>
@@ -170,9 +170,9 @@ export default function GlossaryPage() {
         <dl className="space-y-4">
           {terms.map((t, i) => (
             <Reveal key={t.slug} delay={(i % 4) * 60}>
-              <div id={t.slug} className="glass rounded-2xl p-6 scroll-mt-24">
-                <dt className="text-lg font-bold text-white">{t.name}</dt>
-                <dd className="mt-2 text-sm leading-relaxed text-[var(--rx-muted)] m-0">
+              <div id={t.slug} className="border border-rx-hairline bg-rx-surface rounded-xl p-6 scroll-mt-24">
+                <dt className="text-lg font-bold text-rx-ink">{t.name}</dt>
+                <dd className="mt-2 text-sm leading-relaxed text-rx-soft m-0">
                   {t.def}
                 </dd>
               </div>
@@ -180,18 +180,18 @@ export default function GlossaryPage() {
           ))}
         </dl>
         <Reveal delay={200}>
-          <p className="mt-8 text-center text-sm text-[var(--rx-muted)]">
+          <p className="mt-8 text-center text-sm text-rx-soft">
             Want the full picture?{' '}
             <Link
               href="/how-it-works"
-              className="font-semibold grad-text hover:underline"
+              className="font-semibold text-rx-petrol hover:underline"
             >
               Read how split-fee recruitment works
             </Link>{' '}
             or{' '}
             <Link
               href="/split-fee-agreement-template"
-              className="font-semibold grad-text hover:underline"
+              className="font-semibold text-rx-petrol hover:underline"
             >
               grab the free agreement template
             </Link>
@@ -202,13 +202,13 @@ export default function GlossaryPage() {
 
       <section className="mx-auto max-w-6xl px-4 sm:px-6 pb-24 text-center">
         <Reveal>
-          <h2 className="mx-auto max-w-2xl text-2xl sm:text-3xl font-extrabold text-white [text-wrap:balance]">
+          <h2 className="mx-auto max-w-2xl text-2xl sm:text-3xl font-extrabold text-rx-ink [text-wrap:balance]">
             Now see the terms in action
           </h2>
           <div className="mt-6">
-            <GradientButton href={APP_REGISTER_URL} external>
+            <PrimaryButton href={APP_REGISTER_URL} external>
               Join the network
-            </GradientButton>
+            </PrimaryButton>
           </div>
         </Reveal>
       </section>

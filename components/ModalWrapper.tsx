@@ -56,7 +56,7 @@ export default function ModalWrapper({
           {/* Backdrop - separate element, pointer-events-auto only here.
               Clicking it calls handleClose; it never overlaps the panel. */}
           <div
-            className="absolute inset-0 bg-black/90 pointer-events-auto"
+            className="absolute inset-0 bg-[rgba(11,43,44,0.6)] pointer-events-auto"
             onClick={handleClose}
           />
 
@@ -68,36 +68,31 @@ export default function ModalWrapper({
               exit={{ opacity: 0, scale: 0.95, y: 20 }}
               transition={{ duration: 0.2 }}
               // pointer-events-auto re-enables interactions on the panel only
-              className={`relative w-full ${maxWidthClasses[maxWidth]} max-h-[90vh] overflow-y-auto rounded-2xl sm:rounded-3xl md:rounded-[2.5rem] pointer-events-auto ${className}`}
+              className={`relative w-full ${maxWidthClasses[maxWidth]} max-h-[90vh] overflow-y-auto rounded-xl pointer-events-auto ${className}`}
               style={{
-                background: '#0a0a0a',
-                border: '1px solid rgba(0, 255, 255, 0.2)',
+                background: 'var(--rx-surface)',
+                border: '1px solid var(--rx-hairline)',
               }}
             >
               {/* Close Button */}
               <button
                 onClick={handleClose}
                 disabled={preventClose}
-                className="absolute top-4 right-4 sm:top-6 sm:right-6 text-gray-500 hover:text-white transition-colors z-10 disabled:opacity-50 disabled:cursor-not-allowed"
+                className="absolute top-4 right-4 sm:top-6 sm:right-6 text-rx-soft hover:text-rx-petrol transition-colors z-10 disabled:opacity-50 disabled:cursor-not-allowed"
                 aria-label="Close modal"
               >
                 <X size={20} className="sm:w-6 sm:h-6" />
               </button>
 
               {/* Header */}
-              <div className="p-6 sm:p-8 md:p-10 border-b border-white/5">
+              <div className="p-6 sm:p-8 md:p-10 border-b border-rx-hairline">
                 <h2
-                  className="text-xl sm:text-2xl md:text-3xl font-bold mb-2 sm:mb-3 md:mb-4 pr-8"
-                  style={{
-                    background: 'linear-gradient(135deg, #00ffff, #c71df1)',
-                    WebkitBackgroundClip: 'text',
-                    WebkitTextFillColor: 'transparent',
-                  }}
+                  className="text-xl sm:text-2xl md:text-3xl font-bold mb-2 sm:mb-3 md:mb-4 pr-8 text-rx-ink"
                 >
                   {title}
                 </h2>
                 {subtitle && (
-                  <p className="text-gray-400 text-xs sm:text-sm leading-relaxed">{subtitle}</p>
+                  <p className="text-rx-soft text-xs sm:text-sm leading-relaxed">{subtitle}</p>
                 )}
               </div>
 

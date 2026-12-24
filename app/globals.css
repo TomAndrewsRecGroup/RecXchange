@@ -2,33 +2,8 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ─────────────────────────────────────────────────────────────
-   RecXchange design tokens — vivid iris palette on deep dark
-   ───────────────────────────────────────────────────────────── */
+/* RecXchange 2.0 palette - see docs/DESIGN_SYSTEM.md */
 :root {
-  --font-inter: 'Inter', sans-serif;
-
-  /* Ground */
-  --rx-bg: #060312;
-  --rx-panel: rgba(255, 255, 255, 0.04);
-  --rx-panel-strong: rgba(255, 255, 255, 0.07);
-  --rx-line: rgba(255, 255, 255, 0.1);
-
-  /* Iris palette — vivid */
-  --rx-violet: #8b5cf6;
-  --rx-blue: #3b82f6;
-  --rx-magenta: #d946ef;
-  --rx-cyan: #22d3ee;
-
-  /* Text */
-  --rx-text: #f0eefa;
-  --rx-muted: #a5a3c2;
-  --rx-faint: #6f6d8f;
-
-  /* Semantic */
-  --rx-live: #34d399;
-
-  /* RecXchange 2.0 palette - docs/superpowers/specs/2026-12-23-petrol-coral-rebrand-design.md */
   --rx-ground: #fbf8f2;
   --rx-surface: #ffffff;
   --rx-ink: #0b2b2c;
@@ -41,10 +16,9 @@
   --rx-control: #6f8586;
   --rx-error: #b3261e;
   --rx-success: #1f6b45;
-
-  /* Signature gradient (retired in release 2) */
-  --rx-grad: linear-gradient(100deg, #8b5cf6 0%, #3b82f6 55%, #22d3ee 100%);
-  --rx-grad-hot: linear-gradient(100deg, #d946ef 0%, #8b5cf6 45%, #3b82f6 100%);
+  --rx-focus: var(--rx-petrol);
+  /* Constant: text on coral and mint, inside or outside a petrol band */
+  --rx-on-coral: #0b2b2c;
 }
 
 html {
@@ -58,58 +32,6 @@ html {
   html {
     scroll-behavior: auto;
   }
-}
-
-body {
-  background-color: var(--rx-bg);
-  color: var(--rx-text);
-}
-
-/* ── Gradient text ── */
-.grad-text {
-  background: var(--rx-grad);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  color: transparent;
-}
-
-.grad-text-hot {
-  background: var(--rx-grad-hot);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  color: transparent;
-}
-
-/* ── Glass surfaces ── */
-.glass {
-  background: var(--rx-panel);
-  border: 1px solid var(--rx-line);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-}
-
-.glass-strong {
-  background: rgba(10, 7, 26, 0.72);
-  border: 1px solid var(--rx-line);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-}
-
-/* Gradient-bordered card (dark fill, iris rim) */
-.grad-border {
-  border: 1px solid transparent;
-  background:
-    linear-gradient(rgba(12, 9, 28, 0.92), rgba(12, 9, 28, 0.92)) padding-box,
-    var(--rx-grad) border-box;
-}
-
-.grad-border-hot {
-  border: 1px solid transparent;
-  background:
-    linear-gradient(rgba(12, 9, 28, 0.92), rgba(12, 9, 28, 0.92)) padding-box,
-    var(--rx-grad-hot) border-box;
 }
 
 /* ── Scroll-reveal animation (driven by components/redesign/Reveal) ── */
@@ -148,180 +70,6 @@ body {
   }
 }
 
-/* ── Ambient keyframes ── */
-@keyframes rx-float {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-10px);
-  }
-}
-
-@keyframes rx-pulse {
-  0%,
-  100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.45;
-  }
-}
-
-@keyframes rx-marquee {
-  0% {
-    transform: translateX(0);
-  }
-  100% {
-    transform: translateX(-50%);
-  }
-}
-
-@keyframes rx-shimmer {
-  0% {
-    background-position: 200% center;
-  }
-  100% {
-    background-position: -200% center;
-  }
-}
-
-.animate-rx-float {
-  animation: rx-float 7s ease-in-out infinite;
-}
-
-.animate-rx-pulse {
-  animation: rx-pulse 2.6s ease-in-out infinite;
-}
-
-.animate-rx-marquee {
-  animation: rx-marquee 42s linear infinite;
-}
-
-.shimmer-text {
-  background: linear-gradient(
-    110deg,
-    #f0eefa 35%,
-    #8b5cf6 47%,
-    #22d3ee 53%,
-    #f0eefa 65%
-  );
-  background-size: 200% auto;
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  animation: rx-shimmer 6s linear infinite;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .animate-rx-float,
-  .animate-rx-pulse,
-  .animate-rx-marquee,
-  .shimmer-text {
-    animation: none;
-  }
-}
-
-/* Legacy animation aliases kept for pages not yet migrated (roles, blog) */
-@keyframes float {
-  0%,
-  100% {
-    transform: translate(0, 0);
-  }
-  50% {
-    transform: translate(20px, -20px);
-  }
-}
-
-@keyframes float-delayed {
-  0%,
-  100% {
-    transform: translate(0, 0);
-  }
-  50% {
-    transform: translate(-20px, 20px);
-  }
-}
-
-@keyframes pulse-slow {
-  0%,
-  100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.5;
-  }
-}
-
-@keyframes shimmer {
-  0% {
-    transform: translateX(-100%);
-  }
-  100% {
-    transform: translateX(100%);
-  }
-}
-
-.animate-float {
-  animation: float 8s ease-in-out infinite;
-}
-
-.animate-float-delayed {
-  animation: float-delayed 8s ease-in-out infinite 2s;
-}
-
-.animate-pulse-slow {
-  animation: pulse-slow 3s ease-in-out infinite;
-}
-
-.animate-shimmer {
-  animation: shimmer 2s ease-in-out infinite;
-}
-
-.gradient-text {
-  background: var(--rx-grad-hot);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  text-shadow: none !important;
-}
-
-/* ── Scrollbar, selection, focus ── */
-::-webkit-scrollbar {
-  width: 10px;
-}
-
-::-webkit-scrollbar-track {
-  background: var(--rx-bg);
-}
-
-::-webkit-scrollbar-thumb {
-  background: rgba(139, 92, 246, 0.25);
-  border-radius: 5px;
-  border: 2px solid var(--rx-bg);
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: rgba(139, 92, 246, 0.45);
-}
-
-* {
-  scrollbar-width: thin;
-  scrollbar-color: rgba(139, 92, 246, 0.3) #060312;
-}
-
-::selection {
-  background: rgba(139, 92, 246, 0.45);
-  color: #ffffff;
-}
-
-*:focus-visible {
-  outline: 2px solid var(--rx-cyan);
-  outline-offset: 2px;
-  border-radius: 2px;
-}
-
 /* ── RecXchange 2.0 surfaces ── */
 .rx2 {
   background-color: var(--rx-ground);
@@ -331,7 +79,7 @@ body {
 }
 
 .rx2 *:focus-visible {
-  outline: 3px solid var(--rx-petrol);
+  outline: 3px solid var(--rx-focus);
   outline-offset: 2px;
 }
 
@@ -345,37 +93,59 @@ body {
   scrollbar-color: var(--rx-control) var(--rx-ground);
 }
 
-.rx2-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 48px;
-  padding: 12px 24px;
-  border: 1px solid transparent;
-  border-radius: 8px;
-  background: var(--rx-coral);
-  color: var(--rx-ink);
-  font-weight: 600;
-  transition: background-color 0.15s;
+/* Petrol area: swaps the text tokens so the same components read on dark */
+.rx2-band {
+  background-color: #0e4a4b;
+  color: #ffffff;
+  --rx-ink: #ffffff;
+  --rx-ink-soft: #cfe5df;
+  --rx-petrol: #cfe5df;
+  --rx-focus: #ffffff;
+  --rx-hairline: rgba(255, 255, 255, 0.2);
 }
 
-.rx2-btn:hover {
-  background: var(--rx-coral-hover);
+/* Light panels and badges inside a petrol area go back to dark text */
+.rx2-band .bg-rx-mint,
+.rx2-band .bg-rx-surface {
+  --rx-ink: #0b2b2c;
+  --rx-ink-soft: #4d6263;
+  --rx-petrol: #0e4a4b;
 }
 
-.rx2-btn:disabled {
-  opacity: 0.65;
-  cursor: not-allowed;
-}
+@layer components {
+  .rx2-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 12px 24px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background: var(--rx-coral);
+    color: var(--rx-on-coral);
+    font-weight: 600;
+    transition: background-color 0.15s;
+  }
 
-.rx2-btn-quiet {
-  background: transparent;
-  border-color: var(--rx-petrol);
-  color: var(--rx-petrol);
-}
+  .rx2-btn:hover {
+    background: var(--rx-coral-hover);
+  }
 
-.rx2-btn-quiet:hover {
-  background: var(--rx-mint);
+  .rx2-btn:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+  }
+
+  .rx2-btn-quiet {
+    background: transparent;
+    border-color: currentColor;
+    color: var(--rx-petrol);
+  }
+
+  .rx2-btn-quiet:hover {
+    background: var(--rx-mint);
+    color: var(--rx-on-coral);
+  }
 }
 
 /* Screen Reader Only */
@@ -389,15 +159,4 @@ body {
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   border-width: 0;
-}
-
-.skeleton {
-  background: linear-gradient(
-    90deg,
-    rgba(255, 255, 255, 0.05) 25%,
-    rgba(255, 255, 255, 0.1) 50%,
-    rgba(255, 255, 255, 0.05) 75%
-  );
-  background-size: 200% 100%;
-  animation: shimmer 2s infinite;
 }

@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Reveal from '@/components/redesign/Reveal';
 import ComparisonTable from '@/components/redesign/ComparisonTable';
-import { GradientButton, SectionHeading } from '@/components/redesign/ui';
+import { PrimaryButton, SectionHeading } from '@/components/redesign/ui';
 
 export const metadata: Metadata = {
   title: 'RecXchange vs Recruitment Agencies | One Network vs 15,000',
@@ -51,7 +51,7 @@ export default function VsAgenciesPage() {
             title={
               <>
                 RecXchange{' '}
-                <span className="grad-text">vs recruitment agencies</span>
+                <span className="text-rx-petrol">vs recruitment agencies</span>
               </>
             }
             sub="Same contingency terms you already use - the difference is whether one recruiter works your role, or a marketplace of specialists competes to fill it."
@@ -65,20 +65,20 @@ export default function VsAgenciesPage() {
 
       <section className="mx-auto max-w-3xl px-4 sm:px-6 pb-24 text-center">
         <Reveal>
-          <div className="grad-border rounded-2xl p-8">
-            <h2 className="text-xl font-extrabold text-white mb-3">
+          <div className="bg-rx-mint rounded-xl p-8">
+            <h2 className="text-xl font-extrabold text-rx-ink mb-3">
               The honest verdict
             </h2>
-            <p className="text-sm leading-relaxed text-[var(--rx-muted)]">
+            <p className="text-sm leading-relaxed text-rx-soft">
               A great specialist agency with genuine depth in your niche is
               worth keeping. RecXchange is what you use when no single agency
               covers the brief - or when you want market-wide coverage without
               managing five agency relationships at once.
             </p>
             <div className="mt-6">
-              <GradientButton href="/for-employers">
+              <PrimaryButton href="/for-employers">
                 Brief the network instead
-              </GradientButton>
+              </PrimaryButton>
             </div>
           </div>
         </Reveal>

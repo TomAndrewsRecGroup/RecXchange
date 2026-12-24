@@ -120,7 +120,7 @@ export default function BlogHubPage() {
             eyebrow="Blog &amp; guides"
             title={
               <>
-                Recruitment <span className="grad-text">insights</span>
+                Recruitment <span className="text-rx-petrol">insights</span>
               </>
             }
             sub="Guides, strategies, and industry analysis for specialist recruiters and the people who hire through them."
@@ -134,18 +134,18 @@ export default function BlogHubPage() {
             <Reveal key={article.href} delay={(i % 3) * 90}>
               <Link
                 href={article.href}
-                className="group flex h-full flex-col rounded-2xl glass p-6 transition-all duration-300 hover:border-[var(--rx-violet)] hover:-translate-y-1 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+                className="group flex h-full flex-col rounded-xl border border-rx-hairline bg-rx-surface p-6 transition-all duration-300 hover:border-rx-petrol"
               >
-                <span className="mb-3 self-start rounded-full bg-white/[0.07] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.14em] grad-text">
+                <span className="mb-3 self-start rounded-full bg-rx-mint px-2.5 py-0.5 text-[13px] font-bold text-rx-petrol">
                   {article.tag}
                 </span>
-                <h2 className="text-base font-bold text-white leading-snug mb-2 group-hover:grad-text">
+                <h2 className="text-base font-bold text-rx-ink leading-snug mb-2 group-hover:text-rx-petrol">
                   {article.title}
                 </h2>
-                <p className="flex-grow text-sm leading-relaxed text-[var(--rx-muted)]">
+                <p className="flex-grow text-sm leading-relaxed text-rx-soft">
                   {article.desc}
                 </p>
-                <span className="mt-4 text-xs text-[var(--rx-faint)]">
+                <span className="mt-4 text-xs text-rx-soft">
                   {article.read} read
                 </span>
               </Link>

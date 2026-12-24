@@ -1,11 +1,12 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import FeeBar from '@/components/redesign/FeeBar';
 import Reveal from '@/components/redesign/Reveal';
 import {
-  GradientButton,
-  GhostButton,
+  PrimaryButton,
+  QuietButton,
   SectionHeading,
-  GlassCard,
+  Card,
   Stat,
   Step,
 } from '@/components/redesign/ui';
@@ -69,45 +70,62 @@ export default function HomePage() {
   return (
     <>
       {/* ── Hero ─────────────────────────────────────────── */}
-      <section className="relative mx-auto max-w-6xl px-4 sm:px-6 pt-20 sm:pt-28 pb-16 text-center">
-        <Reveal>
-          <p className="mb-5 inline-flex items-center gap-2 rounded-full glass px-4 py-1.5 text-xs font-semibold tracking-wide text-[var(--rx-muted)]">
-            <span
-              className="h-2 w-2 rounded-full bg-[var(--rx-live)] animate-rx-pulse"
-              aria-hidden="true"
-            />
-            {STATS.liveFees} in live fees across {STATS.liveRoles} open roles
-          </p>
-        </Reveal>
-        <Reveal delay={80}>
-          <h1 className="mx-auto max-w-4xl text-4xl sm:text-6xl md:text-7xl font-black tracking-tight text-white [text-wrap:balance]">
-            Your next placement is{' '}
-            <span className="grad-text-hot">already here.</span>
-          </h1>
-        </Reveal>
-        <Reveal delay={160}>
-          <p className="mx-auto mt-6 max-w-2xl text-lg sm:text-xl text-[var(--rx-muted)] [text-wrap:balance]">
-            {STATS.recruiters} recruiters share roles, share candidates, and
-            split fees automatically. Average earnings:{' '}
-            <strong className="text-white">
-              {STATS.avgPlacement} per placement
-            </strong>{' '}
-            - your cut, after the split.
-          </p>
-        </Reveal>
-        <Reveal delay={240}>
-          <div className="mt-9 flex flex-col sm:flex-row items-center justify-center gap-4">
-            <GradientButton href={APP_REGISTER_URL} external size="lg">
-              Join now - start earning
-            </GradientButton>
-            <GhostButton href="/roles" size="lg">
-              Browse live roles
-            </GhostButton>
+      <section className="mx-auto max-w-6xl px-4 sm:px-6 pt-12 sm:pt-20 pb-16">
+        <div className="grid gap-10 lg:grid-cols-[1.15fr_1fr] lg:items-center lg:gap-14">
+          <div>
+            <Reveal>
+              <p className="mb-5 inline-flex items-center gap-2 text-sm font-semibold text-rx-petrol">
+                <span
+                  className="h-2 w-2 rounded-full bg-rx-success"
+                  aria-hidden="true"
+                />
+                {STATS.liveFees} in live fees across {STATS.liveRoles} open
+                roles
+              </p>
+            </Reveal>
+            <Reveal delay={80}>
+              <h1 className="max-w-4xl text-4xl sm:text-6xl font-extrabold leading-[1.05] tracking-tight text-rx-ink [text-wrap:balance]">
+                Your next placement is{' '}
+                <span className="text-rx-petrol">already here.</span>
+              </h1>
+            </Reveal>
+            <Reveal delay={160}>
+              <p className="mt-6 max-w-2xl text-lg sm:text-xl text-rx-soft [text-wrap:balance]">
+                {STATS.recruiters} recruiters share roles, share candidates, and
+                split fees automatically. Average earnings:{' '}
+                <strong className="text-rx-ink">
+                  {STATS.avgPlacement} per placement
+                </strong>{' '}
+                - your cut, after the split.
+              </p>
+            </Reveal>
+            <Reveal delay={240}>
+              <div className="mt-8 flex flex-col sm:flex-row gap-3">
+                <PrimaryButton href={APP_REGISTER_URL} external size="lg">
+                  Join now - start earning
+                </PrimaryButton>
+                <QuietButton href="/roles" size="lg">
+                  Browse live roles
+                </QuietButton>
+              </div>
+              <p className="mt-4 text-xs text-rx-soft">
+                From $1/month on RecX Entry. Cancel anytime.
+              </p>
+            </Reveal>
           </div>
-          <p className="mt-4 text-xs text-[var(--rx-faint)]">
-            From $1/month on RecX Entry. Cancel anytime.
-          </p>
-        </Reveal>
+          <Reveal delay={320}>
+            <FeeBar
+              title="Example placement fee"
+              total="$14,000"
+              left={{ label: 'You bring the role', value: '$7,000', share: 50 }}
+              right={{
+                label: 'They bring the candidate',
+                value: '$7,000',
+                share: 50,
+              }}
+            />
+          </Reveal>
+        </div>
 
         <Reveal delay={320}>
           <div className="mt-16 grid grid-cols-2 gap-8 sm:grid-cols-4">
@@ -122,13 +140,13 @@ export default function HomePage() {
       {/* ── Sector ticker ────────────────────────────────── */}
       <section
         aria-label="Sectors covered"
-        className="relative border-y border-[var(--rx-line)] py-4 overflow-hidden"
+        className="relative border-y border-rx-hairline py-4 overflow-hidden"
       >
-        <div className="flex w-max animate-rx-marquee gap-12">
-          {[...sectors, ...sectors].map((sector, i) => (
+        <div className="mx-auto flex max-w-6xl flex-wrap justify-center gap-x-10 gap-y-2 px-4">
+          {sectors.map((sector) => (
             <span
-              key={`${sector}-${i}`}
-              className="text-sm font-semibold uppercase tracking-[0.18em] text-[var(--rx-faint)] whitespace-nowrap"
+              key={sector}
+              className="text-sm font-semibold text-rx-soft whitespace-nowrap"
             >
               {sector}
             </span>
@@ -172,46 +190,46 @@ export default function HomePage() {
       <section className="mx-auto max-w-6xl px-4 sm:px-6 pb-20 sm:pb-24">
         <div className="grid gap-5 md:grid-cols-2">
           <Reveal dir="left">
-            <GlassCard className="h-full">
-              <p className="text-xs font-bold uppercase tracking-[0.22em] grad-text mb-3">
+            <Card className="h-full">
+              <p className="text-base font-semibold text-rx-petrol mb-3">
                 Got candidates?
               </p>
-              <h3 className="text-2xl font-extrabold text-white mb-3">
+              <h3 className="text-2xl font-extrabold text-rx-ink mb-3">
                 Monetise the ones you can&apos;t place
               </h3>
-              <p className="text-[15px] leading-relaxed text-[var(--rx-muted)] mb-6">
+              <p className="text-[15px] leading-relaxed text-rx-soft mb-6">
                 Every recruiter has strong candidates with nowhere to send them.
                 Submit them to live roles across the network and take your share
                 of the fee when they&apos;re placed.
               </p>
               <Link
                 href="/earn-more-as-a-recruiter"
-                className="text-sm font-semibold grad-text hover:underline"
+                className="text-sm font-semibold text-rx-petrol hover:underline"
               >
                 How recruiters earn more from their bench →
               </Link>
-            </GlassCard>
+            </Card>
           </Reveal>
           <Reveal dir="right" delay={120}>
-            <GlassCard className="h-full">
-              <p className="text-xs font-bold uppercase tracking-[0.22em] grad-text mb-3">
+            <Card className="h-full">
+              <p className="text-base font-semibold text-rx-petrol mb-3">
                 Got roles?
               </p>
-              <h3 className="text-2xl font-extrabold text-white mb-3">
+              <h3 className="text-2xl font-extrabold text-rx-ink mb-3">
                 Fill them with the network&apos;s candidates
               </h3>
-              <p className="text-[15px] leading-relaxed text-[var(--rx-muted)] mb-6">
+              <p className="text-[15px] leading-relaxed text-rx-soft mb-6">
                 Stuck on a brief? Put it in front of {STATS.recruiters}{' '}
                 recruiters with {STATS.candidates} candidate profiles between
                 them. You keep the client; the network fills the role.
               </p>
               <Link
                 href="/how-it-works"
-                className="text-sm font-semibold grad-text hover:underline"
+                className="text-sm font-semibold text-rx-petrol hover:underline"
               >
                 How role sharing works →
               </Link>
-            </GlassCard>
+            </Card>
           </Reveal>
         </div>
       </section>
@@ -219,25 +237,27 @@ export default function HomePage() {
       {/* ── RecX Direct ──────────────────────────────────── */}
       <section className="mx-auto max-w-6xl px-4 sm:px-6 pb-20 sm:pb-24">
         <Reveal dir="scale">
-          <div className="grad-border-hot rounded-3xl p-8 sm:p-12 text-center">
-            <p className="text-xs font-bold uppercase tracking-[0.22em] grad-text-hot mb-3">
+          <div className="rx2-band rounded-xl p-8 sm:p-12 text-center">
+            <p className="text-base font-semibold text-rx-petrol mb-3">
               RecX Direct
             </p>
-            <h2 className="mx-auto max-w-2xl text-3xl sm:text-4xl font-extrabold text-white [text-wrap:balance]">
+            <h2 className="mx-auto max-w-2xl text-3xl sm:text-4xl font-extrabold text-rx-ink [text-wrap:balance]">
               Exclusive client roles. Up to{' '}
-              <span className="grad-text-hot">{STATS.maxSplit} of the fee</span>{' '}
+              <span className="text-rx-petrol">
+                {STATS.maxSplit} of the fee
+              </span>{' '}
               is yours.
             </h2>
-            <p className="mx-auto mt-4 max-w-2xl text-base sm:text-lg text-[var(--rx-muted)]">
+            <p className="mx-auto mt-4 max-w-2xl text-base sm:text-lg text-rx-soft">
               RecX Direct roles come straight from employers, so there&apos;s
               only one split - and it&apos;s in your favour. Bring the
               candidate, take up to {STATS.maxSplit}.
             </p>
             <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
-              <GradientButton href={APP_REGISTER_URL} external>
+              <PrimaryButton href={APP_REGISTER_URL} external>
                 Unlock RecX Direct roles
-              </GradientButton>
-              <GhostButton href="/pricing">See plans</GhostButton>
+              </PrimaryButton>
+              <QuietButton href="/pricing">See plans</QuietButton>
             </div>
           </div>
         </Reveal>
@@ -272,14 +292,14 @@ export default function HomePage() {
             },
           ].map((item, i) => (
             <Reveal key={item.title} delay={i * 90}>
-              <GlassCard className="h-full !p-6">
-                <h3 className="text-base font-bold text-white mb-2">
+              <Card className="h-full !p-6">
+                <h3 className="text-base font-bold text-rx-ink mb-2">
                   {item.title}
                 </h3>
-                <p className="text-sm leading-relaxed text-[var(--rx-muted)]">
+                <p className="text-sm leading-relaxed text-rx-soft">
                   {item.body}
                 </p>
-              </GlassCard>
+              </Card>
             </Reveal>
           ))}
         </div>
@@ -296,21 +316,21 @@ export default function HomePage() {
         <div className="mt-12 grid gap-5 md:grid-cols-3">
           {testimonials.map((t, i) => (
             <Reveal key={t.name} delay={i * 110}>
-              <GlassCard className="h-full flex flex-col">
+              <Card className="h-full flex flex-col">
                 <p
-                  className="text-2xl grad-text font-black leading-none mb-4"
+                  className="text-2xl text-rx-petrol font-extrabold leading-none mb-4"
                   aria-hidden="true"
                 >
                   &ldquo;
                 </p>
-                <blockquote className="flex-grow text-[15px] leading-relaxed text-[var(--rx-text)]">
+                <blockquote className="flex-grow text-[15px] leading-relaxed text-rx-ink">
                   {t.quote}
                 </blockquote>
                 <footer className="mt-5">
-                  <p className="text-sm font-bold text-white">{t.name}</p>
-                  <p className="text-xs text-[var(--rx-faint)]">{t.role}</p>
+                  <p className="text-sm font-bold text-rx-ink">{t.name}</p>
+                  <p className="text-xs text-rx-soft">{t.role}</p>
                 </footer>
-              </GlassCard>
+              </Card>
             </Reveal>
           ))}
         </div>
@@ -324,17 +344,17 @@ export default function HomePage() {
         <div className="mt-10 space-y-3">
           {faqTeaser.map((item, i) => (
             <Reveal key={item.q} delay={i * 80}>
-              <details className="group glass rounded-xl px-6 py-4">
-                <summary className="cursor-pointer list-none text-[15px] font-semibold text-white flex items-center justify-between gap-4">
+              <details className="group border border-rx-hairline bg-rx-surface rounded-xl px-6 py-4">
+                <summary className="cursor-pointer list-none text-[15px] font-semibold text-rx-ink flex items-center justify-between gap-4">
                   {item.q}
                   <span
-                    className="grad-text text-xl leading-none transition-transform group-open:rotate-45"
+                    className="text-rx-petrol text-xl leading-none transition-transform group-open:rotate-45"
                     aria-hidden="true"
                   >
                     +
                   </span>
                 </summary>
-                <p className="mt-3 text-sm leading-relaxed text-[var(--rx-muted)]">
+                <p className="mt-3 text-sm leading-relaxed text-rx-soft">
                   {item.a}
                 </p>
               </details>
@@ -345,7 +365,7 @@ export default function HomePage() {
           <p className="mt-6 text-center">
             <Link
               href="/faq"
-              className="text-sm font-semibold grad-text hover:underline"
+              className="text-sm font-semibold text-rx-petrol hover:underline"
             >
               Read the full FAQ →
             </Link>
@@ -356,14 +376,14 @@ export default function HomePage() {
       {/* ── Final CTA ────────────────────────────────────── */}
       <section className="mx-auto max-w-6xl px-4 sm:px-6 pb-24 text-center">
         <Reveal dir="scale">
-          <h2 className="mx-auto max-w-3xl text-3xl sm:text-5xl font-black tracking-tight text-white [text-wrap:balance]">
+          <h2 className="mx-auto max-w-3xl text-3xl sm:text-5xl font-extrabold tracking-tight text-rx-ink [text-wrap:balance]">
             Join {STATS.recruiters} recruiters.{' '}
-            <span className="shimmer-text">Start earning this week.</span>
+            <span className="text-rx-petrol">Start earning this week.</span>
           </h2>
           <div className="mt-8">
-            <GradientButton href={APP_REGISTER_URL} external size="lg">
+            <PrimaryButton href={APP_REGISTER_URL} external size="lg">
               Create your account
-            </GradientButton>
+            </PrimaryButton>
           </div>
         </Reveal>
       </section>

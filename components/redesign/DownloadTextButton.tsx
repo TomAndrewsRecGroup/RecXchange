@@ -29,7 +29,7 @@ export default function DownloadTextButton({
     <button
       type="button"
       onClick={onClick}
-      className="inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3 text-sm font-semibold text-white bg-[linear-gradient(100deg,#8b5cf6,#3b82f6_55%,#22d3ee)] shadow-[0_2px_16px_rgba(139,92,246,0.4)] transition-all duration-300 hover:shadow-[0_2px_24px_rgba(59,130,246,0.55)] hover:-translate-y-px motion-reduce:transition-none"
+      className="rx2-btn"
     >
       {label}
     </button>

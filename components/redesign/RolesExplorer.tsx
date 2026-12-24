@@ -83,11 +83,11 @@ export default function RolesExplorer({ roles }: { roles: Role[] }) {
   return (
     <div>
       {/* Controls */}
-      <div className="glass rounded-2xl p-4 sm:p-5 flex flex-col lg:flex-row gap-4 lg:items-center">
+      <div className="border border-rx-hairline bg-rx-surface rounded-xl p-4 sm:p-5 flex flex-col lg:flex-row gap-4 lg:items-center">
         <div className="relative flex-grow">
           <Search
             size={16}
-            className="absolute left-4 top-1/2 -translate-y-1/2 text-[var(--rx-faint)]"
+            className="absolute left-4 top-1/2 -translate-y-1/2 text-rx-soft"
             aria-hidden="true"
           />
           <input
@@ -99,12 +99,12 @@ export default function RolesExplorer({ roles }: { roles: Role[] }) {
             }}
             placeholder="Search title, industry, or location"
             aria-label="Search roles"
-            className="w-full rounded-xl border border-[var(--rx-line)] bg-white/[0.04] py-2.5 pl-10 pr-4 text-sm text-white placeholder:text-[var(--rx-faint)] focus:border-[var(--rx-violet)] focus:outline-none"
+            className="w-full rounded-lg border border-rx-control bg-rx-surface py-2.5 pl-10 pr-4 text-base text-rx-ink placeholder:text-rx-soft"
           />
         </div>
 
         <div
-          className="flex rounded-xl border border-[var(--rx-line)] p-1 self-start"
+          className="flex max-w-full overflow-x-auto rounded-lg border border-rx-control bg-rx-surface p-1 self-start"
           role="tablist"
           aria-label="Role source"
         >
@@ -118,10 +118,10 @@ export default function RolesExplorer({ roles }: { roles: Role[] }) {
                 setSource(tab.key);
                 setPage(1);
               }}
-              className={`rounded-lg px-3.5 py-1.5 text-xs font-semibold whitespace-nowrap transition-colors ${
+              className={`rounded-lg px-3.5 py-2 text-sm font-semibold whitespace-nowrap transition-colors ${
                 source === tab.key
-                  ? 'bg-[linear-gradient(100deg,#8b5cf6,#3b82f6)] text-white'
-                  : 'text-[var(--rx-muted)] hover:text-white'
+                  ? 'bg-rx-petrol text-rx-surface'
+                  : 'text-rx-soft hover:text-rx-petrol'
               }`}
             >
               {tab.label}
@@ -136,7 +136,7 @@ export default function RolesExplorer({ roles }: { roles: Role[] }) {
             setPage(1);
           }}
           aria-label="Filter by industry"
-          className="rounded-xl border border-[var(--rx-line)] bg-white/[0.04] px-4 py-2.5 text-sm text-white focus:border-[var(--rx-violet)] focus:outline-none [&>option]:bg-[#12121d]"
+          className="rounded-lg border border-rx-control bg-rx-surface px-4 py-2.5 text-base text-rx-ink"
         >
           <option value="all">All industries</option>
           {industries.map((ind) => (
@@ -149,9 +149,9 @@ export default function RolesExplorer({ roles }: { roles: Role[] }) {
 
       {/* Results */}
       {visible.length === 0 ? (
-        <div className="glass rounded-2xl mt-6 p-12 text-center">
-          <p className="text-white font-semibold mb-1">No roles match</p>
-          <p className="text-sm text-[var(--rx-muted)]">
+        <div className="border border-rx-hairline bg-rx-surface rounded-xl mt-6 p-12 text-center">
+          <p className="text-rx-ink font-semibold mb-1">No roles match</p>
+          <p className="text-sm text-rx-soft">
             Try a broader search, or clear the filters.
           </p>
         </div>
@@ -161,44 +161,44 @@ export default function RolesExplorer({ roles }: { roles: Role[] }) {
             <li key={role.id}>
               <Link
                 href={`/roles/${role.id}`}
-                className="group flex h-full flex-col rounded-2xl glass p-6 transition-all duration-300 hover:border-[var(--rx-violet)] hover:-translate-y-1 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+                className="group flex h-full flex-col rounded-xl border border-rx-hairline bg-rx-surface p-6 transition-all duration-300 hover:border-rx-petrol"
               >
                 <div className="flex items-start justify-between gap-3">
                   <span
-                    className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.14em] ${
+                    className={`rounded-full px-2.5 py-0.5 text-[13px] font-bold ${
                       role.source === 'recx_direct'
-                        ? 'grad-text-hot bg-white/[0.07]'
-                        : 'grad-text bg-white/[0.07]'
+                        ? 'bg-rx-coral text-[var(--rx-on-coral)]'
+                        : 'bg-rx-mint text-rx-ink'
                     }`}
                   >
                     {role.source === 'recx_direct' ? 'RecX Direct' : 'Xchange'}
                   </span>
-                  <span className="text-[11px] text-[var(--rx-faint)] whitespace-nowrap">
+                  <span className="text-[13px] text-rx-soft whitespace-nowrap">
                     {timeAgo(role.postedAt)}
                   </span>
                 </div>
 
-                <h3 className="mt-3 text-base font-bold text-white leading-snug group-hover:grad-text">
+                <h3 className="mt-3 text-base font-bold text-rx-ink leading-snug group-hover:text-rx-petrol">
                   {role.title}
                 </h3>
 
-                <p className="mt-2 flex items-center gap-1.5 text-xs text-[var(--rx-muted)]">
+                <p className="mt-2 flex items-center gap-1.5 text-xs text-rx-soft">
                   <MapPin size={12} aria-hidden="true" />
                   {role.location}
-                  <span className="text-[var(--rx-faint)]">·</span>
+                  <span className="text-rx-soft">·</span>
                   {WORK_MODEL_LABEL[role.workModel] ?? role.workModel}
                 </p>
-                <p className="mt-1 flex items-center gap-1.5 text-xs text-[var(--rx-muted)]">
+                <p className="mt-1 mb-4 flex items-center gap-1.5 text-xs text-rx-soft">
                   <Briefcase size={12} aria-hidden="true" />
                   {role.industry}
                 </p>
 
-                <div className="mt-4 pt-4 border-t border-[var(--rx-line)] flex items-end justify-between gap-3 mt-auto">
+                <div className="pt-4 border-t border-rx-hairline flex items-end justify-between gap-3 mt-auto">
                   <div>
-                    <p className="text-[10px] uppercase tracking-[0.14em] text-[var(--rx-faint)]">
+                    <p className="text-[13px] text-rx-soft">
                       Salary
                     </p>
-                    <p className="text-sm font-semibold text-white tabular-nums">
+                    <p className="text-sm font-semibold text-rx-ink">
                       {formatSalary(
                         role.salaryMin,
                         role.salaryMax,
@@ -208,10 +208,10 @@ export default function RolesExplorer({ roles }: { roles: Role[] }) {
                   </div>
                   {role.splitAmount && role.splitCurrency && (
                     <div className="text-right">
-                      <p className="text-[10px] uppercase tracking-[0.14em] text-[var(--rx-faint)]">
+                      <p className="text-[13px] text-rx-soft">
                         Your split
                       </p>
-                      <p className="text-sm font-extrabold grad-text-hot tabular-nums">
+                      <p className="text-sm font-extrabold text-rx-petrol">
                         {formatSplit(role.splitAmount, role.splitCurrency)}
                       </p>
                     </div>
@@ -233,18 +233,18 @@ export default function RolesExplorer({ roles }: { roles: Role[] }) {
             type="button"
             onClick={() => setPage((p) => Math.max(1, p - 1))}
             disabled={currentPage === 1}
-            className="rounded-lg border border-[var(--rx-line)] px-4 py-2 text-sm font-semibold text-white disabled:opacity-40 hover:border-[var(--rx-violet)] transition-colors"
+            className="rounded-lg border border-rx-control px-4 py-2 text-sm font-semibold text-rx-ink disabled:opacity-40 hover:border-rx-petrol transition-colors"
           >
             Previous
           </button>
-          <span className="px-3 text-sm text-[var(--rx-muted)] tabular-nums">
+          <span className="px-3 text-sm text-rx-soft">
             {currentPage} / {totalPages}
           </span>
           <button
             type="button"
             onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
             disabled={currentPage === totalPages}
-            className="rounded-lg border border-[var(--rx-line)] px-4 py-2 text-sm font-semibold text-white disabled:opacity-40 hover:border-[var(--rx-violet)] transition-colors"
+            className="rounded-lg border border-rx-control px-4 py-2 text-sm font-semibold text-rx-ink disabled:opacity-40 hover:border-rx-petrol transition-colors"
           >
             Next
           </button>

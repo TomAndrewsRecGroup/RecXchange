@@ -2,9 +2,9 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import Reveal from '@/components/redesign/Reveal';
 import {
-  GradientButton,
+  PrimaryButton,
   SectionHeading,
-  GlassCard,
+  Card,
   Stat,
 } from '@/components/redesign/ui';
 import { APP_REGISTER_URL, STATS } from '@/lib/redesign/site';
@@ -46,7 +46,7 @@ export default function WhyRecXchangePage() {
             title={
               <>
                 Collaboration only works when{' '}
-                <span className="grad-text">nobody can get burned</span>
+                <span className="text-rx-petrol">nobody can get burned</span>
               </>
             }
             sub="Split-fee recruitment has existed for decades. What stopped it scaling was trust. We fixed the trust problem with engineering, not promises."
@@ -56,7 +56,7 @@ export default function WhyRecXchangePage() {
 
       <section className="mx-auto max-w-5xl px-4 sm:px-6 pb-16">
         <Reveal>
-          <div className="glass rounded-2xl px-6 py-8 grid grid-cols-2 gap-8 sm:grid-cols-4">
+          <div className="border border-rx-hairline bg-rx-surface rounded-xl px-6 py-8 grid grid-cols-2 gap-8 sm:grid-cols-4">
             <Stat value={STATS.recruiters} label="Vetted recruiters" />
             <Stat value={STATS.candidates} label="Candidate profiles" />
             <Stat value={STATS.liveFees} label="Fees live now" live />
@@ -75,12 +75,12 @@ export default function WhyRecXchangePage() {
         <div className="mt-12 grid gap-5 sm:grid-cols-2">
           {protections.map((p, i) => (
             <Reveal key={p.title} delay={i * 90}>
-              <GlassCard className="h-full">
-                <h3 className="text-lg font-bold text-white mb-2">{p.title}</h3>
-                <p className="text-sm leading-relaxed text-[var(--rx-muted)]">
+              <Card className="h-full">
+                <h3 className="text-lg font-bold text-rx-ink mb-2">{p.title}</h3>
+                <p className="text-sm leading-relaxed text-rx-soft">
                   {p.body}
                 </p>
-              </GlassCard>
+              </Card>
             </Reveal>
           ))}
         </div>
@@ -88,18 +88,18 @@ export default function WhyRecXchangePage() {
 
       <section className="mx-auto max-w-4xl px-4 sm:px-6 pb-20">
         <Reveal dir="scale">
-          <div className="grad-border rounded-3xl p-8 sm:p-10">
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-white [text-wrap:balance]">
+          <div className="bg-rx-mint rounded-xl p-8 sm:p-10">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-rx-ink [text-wrap:balance]">
               Built by recruiters, not by a software company guessing
             </h2>
-            <p className="mt-4 text-[15px] leading-relaxed text-[var(--rx-muted)]">
+            <p className="mt-4 text-[15px] leading-relaxed text-rx-soft">
               RecXchange was founded by Tom Andrews - 14+ years running desks
               across engineering, building materials and healthcare - and James
               Brown, the CTO behind the Xchange matching engine. Every
               protection in the platform exists because one of us was burned
               without it at some point.
             </p>
-            <p className="mt-4 text-[15px] leading-relaxed text-[var(--rx-muted)]">
+            <p className="mt-4 text-[15px] leading-relaxed text-rx-soft">
               The result is a marketplace where partnering with a stranger on a
               placement is safer than most handshake deals with people you
               know.
@@ -110,20 +110,20 @@ export default function WhyRecXchangePage() {
 
       <section className="mx-auto max-w-6xl px-4 sm:px-6 pb-24 text-center">
         <Reveal>
-          <h2 className="mx-auto max-w-2xl text-3xl sm:text-4xl font-black tracking-tight text-white [text-wrap:balance]">
+          <h2 className="mx-auto max-w-2xl text-3xl sm:text-4xl font-extrabold tracking-tight text-rx-ink [text-wrap:balance]">
             Judge it by the live board
           </h2>
-          <p className="mx-auto mt-4 max-w-xl text-base text-[var(--rx-muted)]">
+          <p className="mx-auto mt-4 max-w-xl text-base text-rx-soft">
             {STATS.liveFees} in fees is on the table right now.{' '}
-            <Link href="/roles" className="grad-text font-semibold hover:underline">
+            <Link href="/roles" className="text-rx-petrol font-semibold hover:underline">
               Go and look
             </Link>{' '}
             - then decide.
           </p>
           <div className="mt-8">
-            <GradientButton href={APP_REGISTER_URL} external size="lg">
+            <PrimaryButton href={APP_REGISTER_URL} external size="lg">
               Join now
-            </GradientButton>
+            </PrimaryButton>
           </div>
         </Reveal>
       </section>

@@ -20,9 +20,9 @@ export const metadata: Metadata = {
     description: "8 questions every hiring manager must ask before choosing a recruitment partner. Fee structures, quality evaluation, red flags.",
     url: "https://recxchange.io/blog/how-to-choose-a-recruitment-partner",
     type: "article",
-    images: [{ url: "https://haaqtnq6favvrbuh.public.blob.vercel-storage.com/REX-Icon-GW-Small-25.png", width: 1200, height: 630, alt: "How to Choose a Recruitment Partner" }]
+    images: [{ url: "https://recxchange.io/opengraph-image", width: 1200, height: 630, alt: "How to Choose a Recruitment Partner" }]
   },
-  twitter: { card: "summary_large_image", title: "How to Choose a Recruitment Partner", description: "8 questions every hiring manager must ask. Fee structures, quality evaluation, red flags explained.", images: ["https://haaqtnq6favvrbuh.public.blob.vercel-storage.com/REX-Icon-GW-Small-25.png"], creator: "@RecXchange" }
+  twitter: { card: "summary_large_image", title: "How to Choose a Recruitment Partner", description: "8 questions every hiring manager must ask. Fee structures, quality evaluation, red flags explained.", images: ["https://recxchange.io/opengraph-image"], creator: "@RecXchange" }
 };
 
 export default function HowToChooseRecruitmentPartnerPage() {
@@ -110,27 +110,27 @@ export default function HowToChooseRecruitmentPartnerPage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
-      <main className="relative bg-[#0a0a0f] min-h-screen">
+      <div className="relative min-h-screen">
         <div className="max-w-3xl mx-auto px-6 py-24">
-          <p className="text-cyan-400 text-sm font-bold uppercase tracking-widest mb-4">Buyer&apos;s Guide</p>
-          <h1 className="text-4xl md:text-5xl font-black text-white mb-6">How to Choose a Recruitment Partner: The Complete Buyer&apos;s Guide</h1>
-          <p className="text-gray-400 text-sm mb-10">Published: January 2026 &nbsp;·&nbsp; 10 min read</p>
+          <p className="text-rx-petrol text-sm font-bold mb-4">Buyer&apos;s Guide</p>
+          <h1 className="text-4xl md:text-5xl font-extrabold text-rx-ink mb-6">How to Choose a Recruitment Partner: The Complete Buyer&apos;s Guide</h1>
+          <p className="text-rx-soft text-sm mb-10">Published: January 2026 &nbsp;·&nbsp; 10 min read</p>
 
-          <p className="text-gray-300 text-lg mb-12 leading-relaxed">
+          <p className="text-rx-ink text-lg mb-12 leading-relaxed">
             Choosing the wrong recruitment partner costs more than their fee, it costs you time, candidate quality, and in the worst cases, the hire itself. This guide gives you the eight questions you must ask any recruitment partner before signing Terms of Business, and explains what good answers look like.
           </p>
 
           <div className="space-y-10">
             {questions.map((item) => (
-              <div key={item.q} className="border-l-2 border-cyan-400/30 pl-6">
-                <h2 className="text-lg font-bold text-white mb-3">{item.q}</h2>
-                <p className="text-gray-300 leading-relaxed">{item.a}</p>
+              <div key={item.q} className="border-l-2 border-rx-hairline pl-6">
+                <h2 className="text-lg font-bold text-rx-ink mb-3">{item.q}</h2>
+                <p className="text-rx-ink leading-relaxed">{item.a}</p>
               </div>
             ))}
           </div>
 
-          <h2 className="text-2xl font-bold text-white mt-14 mb-4">Red Flags to Watch For</h2>
-          <ul className="text-gray-300 mb-8 space-y-2 list-none">
+          <h2 className="text-2xl font-bold text-rx-ink mt-14 mb-4">Red Flags to Watch For</h2>
+          <ul className="text-rx-ink mb-8 space-y-2 list-none">
             {[
               "Vague or unpublished fee structures",
               "Mandatory exclusivity for non-executive roles",
@@ -142,32 +142,32 @@ export default function HowToChooseRecruitmentPartnerPage() {
               "No deal protection or candidate ownership process"
             ].map((flag) => (
               <li key={flag} className="flex items-start gap-3">
-                <span className="text-red-400 mt-1 shrink-0">⚠</span>
+                <span className="text-rx-error mt-1 shrink-0">⚠</span>
                 <span>{flag}</span>
               </li>
             ))}
           </ul>
 
-          <h2 className="text-2xl font-bold text-white mb-4">How RecXchange Answers Every Question</h2>
-          <p className="text-gray-300 mb-6 leading-relaxed">
+          <h2 className="text-2xl font-bold text-rx-ink mb-4">How RecXchange Answers Every Question</h2>
+          <p className="text-rx-ink mb-6 leading-relaxed">
             RecXchange is built to pass every test in this guide. Published fee structure (12 to 20% success fee only). Dedicated Account Manager included as standard. 15,000+ specialist recruiter networks with sector-specific depth. Deal protection built into every submission. Non-exclusive. 12-week rebate guarantee. Zero upfront cost. First shortlist within 48 to 72 hours for most specialist roles. No retainers. No lock-in.
           </p>
 
-          <div className="mt-10 mb-8 p-5 rounded-2xl border border-white/10 bg-white/[0.02] flex flex-col sm:flex-row gap-4 items-start">
-            <div className="w-12 h-12 rounded-full bg-cyan-500/10 border border-cyan-400/20 flex items-center justify-center text-cyan-400 font-bold text-lg flex-shrink-0">TA</div>
+          <div className="mt-10 mb-8 p-5 rounded-xl border border-rx-hairline bg-rx-surface flex flex-col sm:flex-row gap-4 items-start">
+            <div className="w-12 h-12 rounded-full bg-rx-mint border border-rx-hairline flex items-center justify-center text-rx-petrol font-bold text-lg flex-shrink-0">TA</div>
             <div>
-              <p className="text-white font-bold text-sm mb-1">Tom Andrews</p>
-              <p className="text-gray-400 text-xs mb-2">CEO and Co-Founder, RecXchange</p>
-              <p className="text-gray-500 text-xs leading-relaxed">Tom has spent over 14 years in specialist recruitment across building materials, industrial engineering, M&amp;E, and mental health sectors. He co-founded RecXchange to give independent and specialist recruiters a better way to collaborate, split fees, and make more placements without the politics of traditional agency networks.</p>
+              <p className="text-rx-ink font-bold text-sm mb-1">Tom Andrews</p>
+              <p className="text-rx-soft text-xs mb-2">CEO and Co-Founder, RecXchange</p>
+              <p className="text-rx-soft text-xs leading-relaxed">Tom has spent over 14 years in specialist recruitment across building materials, industrial engineering, M&amp;E, and mental health sectors. He co-founded RecXchange to give independent and specialist recruiters a better way to collaborate, split fees, and make more placements without the politics of traditional agency networks.</p>
             </div>
           </div>
 
-          <div className="mt-12 p-6 rounded-2xl border border-cyan-400/20 bg-cyan-400/5">
-            <p className="text-cyan-400 font-bold mb-2">Ready to work with a recruitment partner that passes every test?</p>
-            <p className="text-gray-300 text-sm">Post your first role on RecXchange. Zero upfront cost. Dedicated Account Manager. Top 1% candidates. Pay only on placement.</p>
+          <div className="mt-12 p-6 rounded-xl border border-rx-hairline bg-rx-mint">
+            <p className="text-rx-petrol font-bold mb-2">Ready to work with a recruitment partner that passes every test?</p>
+            <p className="text-rx-ink text-sm">Post your first role on RecXchange. Zero upfront cost. Dedicated Account Manager. Top 1% candidates. Pay only on placement.</p>
           </div>
         </div>
-      </main>
+      </div>
     </>
   );
 }

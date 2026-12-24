@@ -3,10 +3,10 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import Reveal from '@/components/redesign/Reveal';
 import {
-  GradientButton,
-  GhostButton,
+  PrimaryButton,
+  QuietButton,
   SectionHeading,
-  GlassCard,
+  Card,
   Step,
 } from '@/components/redesign/ui';
 import { STATS, SUPPORT_EMAIL } from '@/lib/redesign/site';
@@ -78,7 +78,7 @@ export default function ForEmployersPage() {
             title={
               <>
                 One brief.{' '}
-                <span className="grad-text-hot">
+                <span className="text-rx-petrol">
                   {STATS.recruiters} recruiters on it.
                 </span>
               </>
@@ -88,12 +88,12 @@ export default function ForEmployersPage() {
         </Reveal>
         <Reveal delay={160}>
           <div className="mt-9 flex flex-col sm:flex-row items-center justify-center gap-4">
-            <GradientButton href="/contact" size="lg">
+            <PrimaryButton href="/contact" size="lg">
               Post a role
-            </GradientButton>
-            <GhostButton href={`mailto:${SUPPORT_EMAIL}`} external size="lg">
+            </PrimaryButton>
+            <QuietButton href={`mailto:${SUPPORT_EMAIL}`} external size="lg">
               Email {SUPPORT_EMAIL}
-            </GhostButton>
+            </QuietButton>
           </div>
         </Reveal>
       </section>
@@ -139,23 +139,23 @@ export default function ForEmployersPage() {
         <div className="mt-12 grid gap-5 sm:grid-cols-2">
           {useCases.map((uc, i) => (
             <Reveal key={uc.title} delay={i * 90}>
-              <GlassCard className="h-full">
-                <h3 className="text-lg font-bold text-white mb-2">
+              <Card className="h-full">
+                <h3 className="text-lg font-bold text-rx-ink mb-2">
                   {uc.title}
                 </h3>
-                <p className="text-sm leading-relaxed text-[var(--rx-muted)]">
+                <p className="text-sm leading-relaxed text-rx-soft">
                   {uc.body}
                 </p>
-              </GlassCard>
+              </Card>
             </Reveal>
           ))}
         </div>
         <Reveal delay={200}>
-          <p className="mt-8 text-center text-sm text-[var(--rx-muted)]">
+          <p className="mt-8 text-center text-sm text-rx-soft">
             Weighing your options?{' '}
             <Link
               href="/compare"
-              className="font-semibold grad-text hover:underline"
+              className="font-semibold text-rx-petrol hover:underline"
             >
               Compare RecXchange with agencies, job boards and other networks →
             </Link>
@@ -171,17 +171,17 @@ export default function ForEmployersPage() {
         <div className="mt-10 space-y-3">
           {faqs.map((item, i) => (
             <Reveal key={item.q} delay={i * 80}>
-              <details className="group glass rounded-xl px-6 py-4">
-                <summary className="cursor-pointer list-none text-[15px] font-semibold text-white flex items-center justify-between gap-4">
+              <details className="group border border-rx-hairline bg-rx-surface rounded-xl px-6 py-4">
+                <summary className="cursor-pointer list-none text-[15px] font-semibold text-rx-ink flex items-center justify-between gap-4">
                   {item.q}
                   <span
-                    className="grad-text text-xl leading-none transition-transform group-open:rotate-45"
+                    className="text-rx-petrol text-xl leading-none transition-transform group-open:rotate-45"
                     aria-hidden="true"
                   >
                     +
                   </span>
                 </summary>
-                <p className="mt-3 text-sm leading-relaxed text-[var(--rx-muted)]">
+                <p className="mt-3 text-sm leading-relaxed text-rx-soft">
                   {item.a}
                 </p>
               </details>
@@ -193,14 +193,14 @@ export default function ForEmployersPage() {
       {/* CTA */}
       <section className="mx-auto max-w-6xl px-4 sm:px-6 pb-24 text-center">
         <Reveal dir="scale">
-          <h2 className="mx-auto max-w-2xl text-3xl sm:text-4xl font-black tracking-tight text-white [text-wrap:balance]">
+          <h2 className="mx-auto max-w-2xl text-3xl sm:text-4xl font-extrabold tracking-tight text-rx-ink [text-wrap:balance]">
             The role won&apos;t fill itself.{' '}
-            <span className="grad-text-hot">The network will.</span>
+            <span className="text-rx-petrol">The network will.</span>
           </h2>
           <div className="mt-8">
-            <GradientButton href="/contact" size="lg">
+            <PrimaryButton href="/contact" size="lg">
               Get in touch about a role
-            </GradientButton>
+            </PrimaryButton>
           </div>
         </Reveal>
       </section>

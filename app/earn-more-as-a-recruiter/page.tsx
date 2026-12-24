@@ -3,10 +3,10 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import Reveal from '@/components/redesign/Reveal';
 import {
-  GradientButton,
-  GhostButton,
+  PrimaryButton,
+  QuietButton,
   SectionHeading,
-  GlassCard,
+  Card,
 } from '@/components/redesign/ui';
 import { APP_REGISTER_URL, STATS } from '@/lib/redesign/site';
 
@@ -82,13 +82,13 @@ export default function EarnMorePage() {
             title={
               <>
                 How recruiters earn more{' '}
-                <span className="grad-text">by working roles</span>
+                <span className="text-rx-petrol">by working roles</span>
               </>
             }
           />
         </Reveal>
         <Reveal delay={120}>
-          <p className="mx-auto mt-6 max-w-2xl text-lg text-[var(--rx-muted)]">
+          <p className="mx-auto mt-6 max-w-2xl text-lg text-rx-soft">
             A recruiter earns more by monetising what they already have:
             candidates they cannot place, and roles they cannot fill. Split-fee
             partnerships on RecXchange turn both into placements, at an average
@@ -98,12 +98,12 @@ export default function EarnMorePage() {
         </Reveal>
         <Reveal delay={200}>
           <div className="mt-9 flex flex-col sm:flex-row items-center justify-center gap-4">
-            <GradientButton href="/roles" size="lg">
+            <PrimaryButton href="/roles" size="lg">
               See roles that pay splits now
-            </GradientButton>
-            <GhostButton href="/pricing" size="lg">
+            </PrimaryButton>
+            <QuietButton href="/pricing" size="lg">
               Run the earnings calculator
-            </GhostButton>
+            </QuietButton>
           </div>
         </Reveal>
       </section>
@@ -119,12 +119,12 @@ export default function EarnMorePage() {
         <div className="mt-12 grid gap-5 sm:grid-cols-2">
           {strategies.map((s, i) => (
             <Reveal key={s.title} delay={i * 90}>
-              <GlassCard className="h-full">
-                <h2 className="text-lg font-bold text-white mb-2">{s.title}</h2>
-                <p className="text-sm leading-relaxed text-[var(--rx-muted)]">
+              <Card className="h-full">
+                <h2 className="text-lg font-bold text-rx-ink mb-2">{s.title}</h2>
+                <p className="text-sm leading-relaxed text-rx-soft">
                   {s.body}
                 </p>
-              </GlassCard>
+              </Card>
             </Reveal>
           ))}
         </div>
@@ -133,18 +133,18 @@ export default function EarnMorePage() {
       {/* The maths */}
       <section className="mx-auto max-w-4xl px-4 sm:px-6 pb-20">
         <Reveal dir="scale">
-          <div className="grad-border-hot rounded-3xl p-8 sm:p-10 text-center">
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-white [text-wrap:balance]">
+          <div className="rx2-band rounded-xl p-8 sm:p-10 text-center">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-rx-ink [text-wrap:balance]">
               The maths is simple
             </h2>
-            <p className="mx-auto mt-4 max-w-2xl text-[15px] leading-relaxed text-[var(--rx-muted)]">
+            <p className="mx-auto mt-4 max-w-2xl text-[15px] leading-relaxed text-rx-soft">
               Six split placements a year at the platform average of{' '}
               {STATS.avgPlacement} is $42,000 of income that did not exist
               before, earned from candidates and briefs that were already on
               your desk.{' '}
               <Link
                 href="/pricing"
-                className="font-semibold grad-text hover:underline"
+                className="font-semibold text-rx-petrol hover:underline"
               >
                 Run your own numbers in the calculator
               </Link>
@@ -162,17 +162,17 @@ export default function EarnMorePage() {
         <div className="mt-10 space-y-3">
           {faqs.map((item, i) => (
             <Reveal key={item.q} delay={i * 80}>
-              <details className="group glass rounded-xl px-6 py-4">
-                <summary className="cursor-pointer list-none text-[15px] font-semibold text-white flex items-center justify-between gap-4">
+              <details className="group border border-rx-hairline bg-rx-surface rounded-xl px-6 py-4">
+                <summary className="cursor-pointer list-none text-[15px] font-semibold text-rx-ink flex items-center justify-between gap-4">
                   {item.q}
                   <span
-                    className="grad-text text-xl leading-none transition-transform group-open:rotate-45"
+                    className="text-rx-petrol text-xl leading-none transition-transform group-open:rotate-45"
                     aria-hidden="true"
                   >
                     +
                   </span>
                 </summary>
-                <p className="mt-3 text-sm leading-relaxed text-[var(--rx-muted)]">
+                <p className="mt-3 text-sm leading-relaxed text-rx-soft">
                   {item.a}
                 </p>
               </details>
@@ -180,11 +180,11 @@ export default function EarnMorePage() {
           ))}
         </div>
         <Reveal delay={300}>
-          <p className="mt-8 text-center text-sm text-[var(--rx-muted)]">
+          <p className="mt-8 text-center text-sm text-rx-soft">
             New to the model?{' '}
             <Link
               href="/how-it-works"
-              className="font-semibold grad-text hover:underline"
+              className="font-semibold text-rx-petrol hover:underline"
             >
               Read how split-fee recruitment works
             </Link>
@@ -195,14 +195,14 @@ export default function EarnMorePage() {
       {/* CTA */}
       <section className="mx-auto max-w-6xl px-4 sm:px-6 pb-24 text-center">
         <Reveal>
-          <h2 className="mx-auto max-w-2xl text-3xl sm:text-4xl font-black tracking-tight text-white [text-wrap:balance]">
+          <h2 className="mx-auto max-w-2xl text-3xl sm:text-4xl font-extrabold tracking-tight text-rx-ink [text-wrap:balance]">
             Your bench is worth money.{' '}
-            <span className="grad-text-hot">Put it to work.</span>
+            <span className="text-rx-petrol">Put it to work.</span>
           </h2>
           <div className="mt-8">
-            <GradientButton href={APP_REGISTER_URL} external size="lg">
+            <PrimaryButton href={APP_REGISTER_URL} external size="lg">
               Join from $1/month
-            </GradientButton>
+            </PrimaryButton>
           </div>
         </Reveal>
       </section>

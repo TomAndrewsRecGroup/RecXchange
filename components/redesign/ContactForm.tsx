@@ -6,7 +6,7 @@ import { SUPPORT_EMAIL } from '@/lib/redesign/site';
 type Status = 'idle' | 'sending' | 'sent' | 'error';
 
 const inputClasses =
-  'w-full rounded-xl border border-[var(--rx-line)] bg-white/[0.04] px-4 py-3 text-sm text-white placeholder:text-[var(--rx-faint)] focus:border-[var(--rx-violet)] focus:outline-none transition-colors';
+  'w-full rounded-lg border border-rx-control bg-rx-surface px-4 py-3 text-base text-rx-ink placeholder:text-rx-soft';
 
 export default function ContactForm() {
   const [status, setStatus] = useState<Status>('idle');
@@ -48,15 +48,15 @@ export default function ContactForm() {
   if (status === 'sent') {
     return (
       <div
-        className="grad-border rounded-2xl p-8 text-center"
+        className="bg-rx-mint rounded-xl p-8 text-center"
         role="status"
         aria-live="polite"
       >
         <p className="text-2xl mb-2" aria-hidden="true">
           ✓
         </p>
-        <h3 className="text-lg font-bold text-white mb-2">Message sent</h3>
-        <p className="text-sm text-[var(--rx-muted)]">
+        <h3 className="text-lg font-bold text-rx-ink mb-2">Message sent</h3>
+        <p className="text-sm text-rx-soft">
           Thanks - we&apos;ve got it. We reply to everything, usually within
           one business day.
         </p>
@@ -65,12 +65,12 @@ export default function ContactForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} className="glass rounded-2xl p-6 sm:p-8 space-y-5">
+    <form onSubmit={onSubmit} className="border border-rx-hairline bg-rx-surface rounded-xl p-6 sm:p-8 space-y-5">
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
           <label
             htmlFor="contact-name"
-            className="mb-1.5 block text-sm font-semibold text-white"
+            className="mb-1.5 block text-sm font-semibold text-rx-ink"
           >
             Name
           </label>
@@ -88,7 +88,7 @@ export default function ContactForm() {
         <div>
           <label
             htmlFor="contact-email"
-            className="mb-1.5 block text-sm font-semibold text-white"
+            className="mb-1.5 block text-sm font-semibold text-rx-ink"
           >
             Email
           </label>
@@ -109,9 +109,9 @@ export default function ContactForm() {
         <div>
           <label
             htmlFor="contact-company"
-            className="mb-1.5 block text-sm font-semibold text-white"
+            className="mb-1.5 block text-sm font-semibold text-rx-ink"
           >
-            Company <span className="text-[var(--rx-faint)]">(optional)</span>
+            Company <span className="text-rx-soft">(optional)</span>
           </label>
           <input
             id="contact-company"
@@ -126,7 +126,7 @@ export default function ContactForm() {
         <div>
           <label
             htmlFor="contact-reason"
-            className="mb-1.5 block text-sm font-semibold text-white"
+            className="mb-1.5 block text-sm font-semibold text-rx-ink"
           >
             I&apos;m contacting you as
           </label>
@@ -146,7 +146,7 @@ export default function ContactForm() {
       <div>
         <label
           htmlFor="contact-message"
-          className="mb-1.5 block text-sm font-semibold text-white"
+          className="mb-1.5 block text-sm font-semibold text-rx-ink"
         >
           Message
         </label>
@@ -174,7 +174,7 @@ export default function ContactForm() {
       </div>
 
       {status === 'error' && (
-        <p className="text-sm text-red-400" role="alert">
+        <p className="text-sm text-rx-error" role="alert">
           {error}
         </p>
       )}
@@ -182,7 +182,7 @@ export default function ContactForm() {
       <button
         type="submit"
         disabled={status === 'sending'}
-        className="w-full inline-flex items-center justify-center rounded-xl px-6 py-3.5 text-sm font-semibold text-white bg-[linear-gradient(100deg,#8b5cf6,#3b82f6_55%,#22d3ee)] shadow-[0_2px_16px_rgba(139,92,246,0.4)] transition-all hover:shadow-[0_2px_24px_rgba(59,130,246,0.55)] disabled:opacity-60 disabled:cursor-not-allowed motion-reduce:transition-none"
+        className="rx2-btn w-full"
       >
         {status === 'sending' ? 'Sending…' : 'Send message'}
       </button>

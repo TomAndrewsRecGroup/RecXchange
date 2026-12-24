@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import Reveal from '@/components/redesign/Reveal';
-import { SectionHeading, GlassCard } from '@/components/redesign/ui';
+import { SectionHeading, Card } from '@/components/redesign/ui';
 
 export const metadata: Metadata = {
   title: 'Compare RecXchange | vs Job Boards, Agencies & Split-Fee Networks',
@@ -38,7 +38,7 @@ export default function ComparePage() {
             eyebrow="Compare"
             title={
               <>
-                See how RecXchange <span className="grad-text">stacks up</span>
+                See how RecXchange <span className="text-rx-petrol">stacks up</span>
               </>
             }
             sub="Honest, side-by-side comparisons against the alternatives - because the model sells itself once the columns are next to each other."
@@ -51,17 +51,17 @@ export default function ComparePage() {
           {comparisons.map((c, i) => (
             <Reveal key={c.href} delay={i * 110}>
               <Link href={c.href} className="block h-full group">
-                <GlassCard className="h-full transition-colors group-hover:border-[var(--rx-violet)]">
-                  <h2 className="text-xl font-extrabold text-white mb-3">
+                <Card className="h-full transition-colors group-hover:border-rx-petrol">
+                  <h2 className="text-xl font-extrabold text-rx-ink mb-3">
                     {c.title}
                   </h2>
-                  <p className="text-sm leading-relaxed text-[var(--rx-muted)] mb-5">
+                  <p className="text-sm leading-relaxed text-rx-soft mb-5">
                     {c.body}
                   </p>
-                  <span className="text-sm font-semibold grad-text">
+                  <span className="text-sm font-semibold text-rx-petrol">
                     Read the comparison →
                   </span>
-                </GlassCard>
+                </Card>
               </Link>
             </Reveal>
           ))}

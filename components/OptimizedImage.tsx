@@ -46,10 +46,7 @@ export default function OptimizedImage({
         sizes={sizes || '100vw'}
         quality={quality}
         priority={priority}
-        className={`
-          duration-700 ease-in-out
-          ${isLoading ? 'blur-sm scale-105' : 'blur-0 scale-100'}
-        `}
+        className={` duration-700 ease-in-out ${isLoading ? 'blur-sm scale-105' : 'blur-0 scale-100'} `}
         onLoadingComplete={() => setIsLoading(false)}
         loading={priority ? 'eager' : 'lazy'}
       />

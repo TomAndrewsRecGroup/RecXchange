@@ -1,7 +1,7 @@
 import { safeJsonLd } from '@/lib/seo/jsonld';
 import type { Metadata } from 'next';
 import Reveal from '@/components/redesign/Reveal';
-import { SectionHeading, GradientButton } from '@/components/redesign/ui';
+import { SectionHeading, PrimaryButton } from '@/components/redesign/ui';
 import { APP_REGISTER_URL } from '@/lib/redesign/site';
 
 export const metadata: Metadata = {
@@ -105,7 +105,7 @@ export default function FAQPage() {
             eyebrow="FAQ"
             title={
               <>
-                Everything people <span className="grad-text">ask us</span>
+                Everything people <span className="text-rx-petrol">ask us</span>
               </>
             }
             sub="Straight answers, no marketing voice. If yours isn't here, the contact page reaches a human."
@@ -117,24 +117,24 @@ export default function FAQPage() {
         {groups.map((group, gi) => (
           <div key={group.heading} className="mb-12">
             <Reveal>
-              <h2 className="mb-5 text-xs font-bold uppercase tracking-[0.22em] grad-text">
+              <h2 className="mb-5 text-base font-semibold text-rx-petrol">
                 {group.heading}
               </h2>
             </Reveal>
             <div className="space-y-3">
               {group.items.map((item, i) => (
                 <Reveal key={item.q} delay={(gi * 40 + i * 70) % 280}>
-                  <details className="group glass rounded-xl px-6 py-4">
-                    <summary className="cursor-pointer list-none text-[15px] font-semibold text-white flex items-center justify-between gap-4">
+                  <details className="group border border-rx-hairline bg-rx-surface rounded-xl px-6 py-4">
+                    <summary className="cursor-pointer list-none text-[15px] font-semibold text-rx-ink flex items-center justify-between gap-4">
                       {item.q}
                       <span
-                        className="grad-text text-xl leading-none transition-transform group-open:rotate-45"
+                        className="text-rx-petrol text-xl leading-none transition-transform group-open:rotate-45"
                         aria-hidden="true"
                       >
                         +
                       </span>
                     </summary>
-                    <p className="mt-3 text-sm leading-relaxed text-[var(--rx-muted)]">
+                    <p className="mt-3 text-sm leading-relaxed text-rx-soft">
                       {item.a}
                     </p>
                   </details>
@@ -147,13 +147,13 @@ export default function FAQPage() {
 
       <section className="mx-auto max-w-3xl px-4 sm:px-6 pb-24 text-center">
         <Reveal>
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-white [text-wrap:balance]">
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-rx-ink [text-wrap:balance]">
             Sounds fair? It is.
           </h2>
           <div className="mt-6">
-            <GradientButton href={APP_REGISTER_URL} external>
+            <PrimaryButton href={APP_REGISTER_URL} external>
               Join now
-            </GradientButton>
+            </PrimaryButton>
           </div>
         </Reveal>
       </section>
